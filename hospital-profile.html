@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Profile - Apollo Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --secondary: #14b8a6;
+      --accent: #f59e0b;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.18);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--slate-700);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    .top-strip {
+      background: linear-gradient(90deg, #047857, #0f766e);
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .navbar-artemis {
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .navbar-artemis .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+    .brand-stack {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-stack img { height: 42px; width: auto; }
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--slate-200);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate-700);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-nav {
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 18px;
+      transition: 0.25s ease;
+    }
+    .btn-nav.book {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.2);
+    }
+    .btn-nav.book:hover { background: #5b21b6; }
+    .btn-nav.wa {
+      background: #25d366;
+      color: #fff;
+    }
+    .btn-nav.wa:hover { background: #1fb75a; }
+
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background: #0b1120;
+      color: #fff;
+      padding: 92px 0 70px;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(20, 184, 166, 0.18), transparent 35%),
+        radial-gradient(circle at 88% 78%, rgba(109, 40, 217, 0.3), transparent 30%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.96) 5%, rgba(67, 20, 120, 0.84) 45%, rgba(12, 87, 102, 0.72) 100%);
+      z-index: 0;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.14) 1px, transparent 0);
+      background-size: 24px 24px;
+      z-index: 0;
+    }
+    .hero-section .container {
+      position: relative;
+      z-index: 1;
+    }
+    .breadcrumb-shell {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .breadcrumb-shell a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-badge i { color: #5eead4; }
+    .hero-sub-name {
+      color: #c4b5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 4.8vw, 4rem);
+      line-height: 1.1;
+      margin: 0 0 18px;
+      color: #fff;
+    }
+    .hero-title em {
+      color: #5eead4;
+      font-style: normal;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.78);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+    .rating-row,
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px;
+      color: #fff;
+    }
+    .glass-pill i { color: #fbbf24; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .hero-stat {
+      min-width: 140px;
+      padding-right: 18px;
+      border-right: 1px solid rgba(255,255,255,0.16);
+    }
+    .hero-stat:last-child { border-right: 0; padding-right: 0; }
+    .hero-stat .value {
+      display: block;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1;
+    }
+    .hero-stat .label {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .hero-form-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      color: var(--dark);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .hero-form-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .hero-form-card p {
+      color: var(--slate-500);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .hero-form-card .quick-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfeff;
+      color: #0f766e;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .form-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-500);
+    }
+    .form-control {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--slate-200);
+      background: #f8fafc;
+      font-size: 14px;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.12);
+      background: #fff;
+    }
+    .btn-submit {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 15px 16px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.22);
+    }
+
+    .section {
+      padding: 78px 0;
+    }
+    .section.soft {
+      background: linear-gradient(180deg, #f8fafc, #ffffff);
+    }
+    .section.dark {
+      background: linear-gradient(135deg, #0f172a, #111827);
+      color: #fff;
+    }
+    .section-badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section.dark .section-badge {
+      background: rgba(255,255,255,0.08);
+      color: #5eead4;
+    }
+    .section-heading {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--dark);
+    }
+    .section.dark .section-heading { color: #fff; }
+    .section-heading em {
+      color: var(--primary);
+      font-style: normal;
+    }
+    .section.dark .section-heading em { color: #5eead4; }
+    .section-sub {
+      max-width: 680px;
+      color: var(--slate-500);
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+    .section.dark .section-sub { color: rgba(255,255,255,0.72); }
+
+    .stats-strip {
+      margin-top: -30px;
+      position: relative;
+      z-index: 2;
+    }
+    .stats-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      border: 1px solid var(--slate-100);
+    }
+    .stat-box {
+      text-align: center;
+      padding: 10px 8px;
+    }
+    .stat-box .num {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 2.2rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .stat-box .lbl {
+      display: block;
+      margin-top: 8px;
+      color: var(--slate-500);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .about-visual {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 420px;
+      box-shadow: var(--shadow-lg);
+      background: #ddd;
+    }
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-overlay {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .about-pill {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+    .about-pill strong {
+      display: block;
+      color: var(--dark);
+      font-size: 1.05rem;
+    }
+    .about-pill span {
+      color: var(--slate-500);
+      font-size: 12px;
+    }
+    .about-copy-card {
+      background: #fff;
+      border: 1px solid var(--slate-100);
+      box-shadow: var(--shadow-sm);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .feature-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .feature-item i {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ede9fe;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .feature-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+    .feature-item span {
+      color: var(--slate-500);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .info-card,
+    .spec-card,
+    .tech-card,
+    .fac-card,
+    .review-card {
+      height: 100%;
+      background: #fff;
+      border-radius: 22px;
+      border: 1px solid var(--slate-100);
+      box-shadow: var(--shadow-sm);
+      transition: 0.28s ease;
+    }
+    .info-card:hover,
+    .spec-card:hover,
+    .tech-card:hover,
+    .fac-card:hover,
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .info-card {
+      display: flex;
+      overflow: hidden;
+    }
+    .info-card .accent {
+      width: 6px;
+      flex-shrink: 0;
+    }
+    .info-card .body {
+      padding: 24px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-badge .text-logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .logo-badge img {
+      max-width: 42px;
+      max-height: 42px;
+      object-fit: contain;
+    }
+    .info-card h6,
+    .spec-card h6,
+    .tech-card h6,
+    .fac-card h6,
+    .review-card h6 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .info-card p,
+    .spec-card p,
+    .tech-card p,
+    .fac-card p,
+    .review-card p {
+      margin-bottom: 0;
+      color: var(--slate-500);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .spec-card,
+    .tech-card,
+    .fac-card {
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .icon-shell {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.4rem;
+    }
+    .doc-carousel {
+      position: relative;
+    }
+    .doc-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .doc-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--slate-100);
+      box-shadow: var(--shadow-sm);
+      transition: 0.28s ease;
+      height: 100%;
+    }
+    .doc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .doc-cover {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+    .doc-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+    .doc-card:hover .doc-cover img { transform: scale(1.05); }
+    .doc-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .doc-online {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .doc-body {
+      padding: 18px;
+      text-align: center;
+    }
+    .doc-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .doc-meta {
+      color: var(--slate-500);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .doc-book {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border-radius: 999px;
+      padding: 11px 14px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .doc-book:hover { background: var(--secondary); color: #fff; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 140px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item.large { grid-column: span 4; min-height: 210px; }
+    .gallery-item.small { grid-column: span 2; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .review-card {
+      padding: 24px;
+    }
+    .review-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .review-head img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .review-stars {
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .map-card {
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .map-card iframe {
+      display: block;
+      width: 100%;
+      min-height: 360px;
+      border: 0;
+    }
+
+    .cta-shell {
+      background: linear-gradient(135deg, #2e1065 0%, #5b21b6 48%, #0f766e 100%);
+      border-radius: 30px;
+      padding: 54px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.12), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,0.08), transparent 26%);
+    }
+    .cta-shell > * {
+      position: relative;
+      z-index: 1;
+    }
+    .cta-shell h2 {
+      color: #fff;
+      font-family: "Playfair Display", serif;
+      margin-bottom: 14px;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+    }
+    .cta-shell p {
+      color: rgba(255,255,255,0.78);
+      max-width: 640px;
+      margin: 0 auto 24px;
+      line-height: 1.8;
+    }
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 14px 24px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+    .cta-btn.primary {
+      background: #fff;
+      color: var(--primary);
+    }
+    .cta-btn.outline {
+      border: 2px solid rgba(255,255,255,0.38);
+      color: #fff;
+    }
+
+    .footer-artemis {
+      background: #020617;
+      color: #94a3b8;
+      padding-top: 70px;
+    }
+    .footer-artemis h5 {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .footer-artemis a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+    .footer-artemis .link-list a {
+      display: block;
+      margin-bottom: 12px;
+    }
+    .footer-mid {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 42px;
+      padding: 18px 0;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+    }
+    .footer-bottom {
+      background: rgba(0,0,0,0.3);
+      text-align: center;
+      padding: 14px 0 18px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      z-index: 1100;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.28);
+    }
+    .mobile-footer-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1090;
+      background: #fff;
+      box-shadow: 0 -8px 24px rgba(15,23,42,0.12);
+    }
+    .mobile-footer-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 13px 10px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .mobile-footer-bar .wa-btn {
+      background: #25d366;
+      color: #fff;
+    }
+    .mobile-footer-bar .call-btn {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 991.98px) {
+      .navbar-artemis .nav-shell {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand-stack,
+      .nav-links,
+      .nav-actions {
+        justify-content: center;
+      }
+      .hero-section {
+        padding: 70px 0 54px;
+      }
+      .hero-form-card {
+        margin-top: 24px;
+      }
+      .about-overlay {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item.large,
+      .gallery-item.small {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      body { padding-bottom: 54px; }
+      .top-strip { font-size: 12px; }
+      .brand-stack img { height: 34px; }
+      .nav-links {
+        gap: 10px 14px;
+      }
+      .nav-links a {
+        font-size: 13px;
+      }
+      .btn-nav {
+        padding: 9px 14px;
+      }
+      .hero-title { font-size: 2rem; }
+      .hero-desc { font-size: 0.95rem; }
+      .hero-stat {
+        min-width: 110px;
+        border-right: 0;
+        padding-right: 0;
+      }
+      .section {
+        padding: 56px 0;
+      }
+      .stats-card,
+      .about-copy-card,
+      .hero-form-card {
+        padding: 22px;
+      }
+      .info-card .body {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .doc-cover { height: 210px; }
+      .gallery-item.large,
+      .gallery-item.small {
+        grid-column: span 12;
+      }
+      .wa-float {
+        bottom: 66px;
+        right: 12px;
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+      .mobile-footer-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.
+  </div>
+
+  <nav class="navbar-artemis">
+    <div class="container">
+      <div class="nav-shell">
+        <div class="brand-stack">
+          <img src="img/India-Healthcare-logo.png" alt="Apollo Hospitals" />
+          <div class="brand-divider"></div>
+          <img src="img/India-Healthcare-logo.png" alt="India Healthcare" />
+        </div>
+
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="doctors.html">Doctors</a>
+          <a href="hospitals.html">Hospitals</a>
+          <a href="specialties.html">Specialties</a>
+          <a href="health-packages.html">Health Packages</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="btn-nav book" href="#enquiryForm"><i class="bi bi-calendar-check me-1"></i> Book Appointment</a>
+          <a class="btn-nav wa" href="https://api.whatsapp.com/send?phone=919999999999&text=Hello%20Apollo%20team,%20I%20need%20help%20with%20hospital%20booking." target="_blank"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="breadcrumb-shell fade-up">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="hospitals.html">Hospitals</a>
+        <span>/</span>
+        <span id="breadcrumbCurrent">Hospital Profile</span>
+      </div>
+
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="hero-badge fade-up"><i class="bi bi-stars"></i> Original Artemis-Inspired Hospital Theme</div>
+          <div class="hero-sub-name fade-up" id="heroSubName">Flagship Hospital</div>
+          <h1 class="hero-title fade-up" id="heroTitle">Apollo Hospital Delhi</h1>
+          <p class="hero-desc fade-up" id="heroDesc">
+            Advanced tertiary care, international patient support, and multidisciplinary treatment planning with experienced specialists.
+          </p>
+
+          <div class="rating-row fade-up" id="ratingDisplay"></div>
+
+          <div class="hero-pill-row fade-up">
+            <div class="glass-pill"><i class="bi bi-geo-alt-fill"></i> <span id="hospitalCity">New Delhi</span></div>
+            <div class="glass-pill"><i class="bi bi-shield-check"></i> International Patient Assistance</div>
+            <div class="glass-pill"><i class="bi bi-telephone-fill"></i> 24/7 Coordination Support</div>
+          </div>
+
+          <div class="hero-stats fade-up">
+            <div class="hero-stat">
+              <span class="value" id="heroBeds">710+</span>
+              <span class="label">Beds and critical care support</span>
+            </div>
+            <div class="hero-stat">
+              <span class="value" id="heroDoctors">120+</span>
+              <span class="label">Senior doctors and specialists</span>
+            </div>
+            <div class="hero-stat">
+              <span class="value" id="heroYears">40+</span>
+              <span class="label">Years of clinical trust</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-form-card fade-up" id="enquiryForm">
+            <h4>Plan Your Treatment</h4>
+            <p>Connect with our care coordinators for specialist recommendations, cost guidance, and appointment scheduling.</p>
+            <div class="quick-info"><i class="bi bi-lightning-charge-fill"></i> Priority callback within 30 minutes</div>
+            <form>
+              <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="Enter full name" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">WhatsApp Number</label>
+                <input type="tel" class="form-control" placeholder="Enter phone number" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Country</label>
+                <input type="text" class="form-control" placeholder="Enter your country" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Medical Need</label>
+                <textarea class="form-control" rows="3" placeholder="Briefly describe the condition or treatment needed"></textarea>
+              </div>
+              <button type="submit" class="btn-submit"><i class="bi bi-send me-2"></i> Submit Enquiry</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-card fade-up">
+        <div class="row g-3" id="countersBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="about-visual fade-up">
+            <img id="aboutImg" src="img/apollo-hospital-delhi.webp" alt="Hospital exterior" />
+            <div class="about-overlay">
+              <div class="about-pill">
+                <strong id="aboutBeds">710+</strong>
+                <span>Bed Capacity</span>
+              </div>
+              <div class="about-pill">
+                <strong id="aboutDoctors">120+</strong>
+                <span>Experienced Specialists</span>
+              </div>
+              <div class="about-pill">
+                <strong id="aboutDepartments">14+</strong>
+                <span>Clinical Departments</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="about-copy-card fade-up">
+            <div class="section-badge">Hospital Overview</div>
+            <h2 class="section-heading" id="aboutNameH">Apollo Hospital Delhi</h2>
+            <p class="section-sub" id="aboutDesc">
+              Apollo Hospital Delhi is one of India's premier healthcare institutions, known for multidisciplinary care, advanced diagnostics, and a strong international patient program.
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <i class="bi bi-hospital"></i>
+                <div>
+                  <strong>Integrated Tertiary Care</strong>
+                  <span>Complex medical and surgical services delivered through coordinated specialty teams.</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="bi bi-globe-central-south-asia"></i>
+                <div>
+                  <strong>International Patient Support</strong>
+                  <span>Dedicated guidance for travel, appointments, documentation, and virtual follow-up.</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="bi bi-cpu"></i>
+                <div>
+                  <strong>High-End Clinical Technology</strong>
+                  <span>Advanced imaging, interventional systems, critical care, and minimally invasive treatment platforms.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="mb-5 fade-up">
+        <div class="section-badge">Accreditations</div>
+        <h2 class="section-heading">Quality frameworks that support <em>patient trust</em></h2>
+        <p class="section-sub">The original Artemis theme uses calm, premium information blocks. This section follows that same presentation style for institutional trust signals.</p>
+      </div>
+      <div class="row g-4" id="accredGrid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="mb-5 fade-up">
+        <div class="section-badge">Specialties</div>
+        <h2 class="section-heading">Centers of excellence and <em>specialist teams</em></h2>
+        <p class="section-sub">Focused programs across surgical, medical, and critical care disciplines.</p>
+      </div>
+      <div class="row g-4" id="deptGrid"></div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="mb-5 fade-up">
+        <div class="section-badge">Doctors</div>
+        <h2 class="section-heading">Meet leading <em>consultants</em> at this hospital</h2>
+        <p class="section-sub">Profiles are pulled dynamically from the current Apollo doctor dataset and styled to match the Artemis-inspired presentation.</p>
+      </div>
+      <div class="doc-carousel">
+        <div class="doc-track" id="docSliderTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="mb-5 fade-up">
+        <div class="section-badge">Technology</div>
+        <h2 class="section-heading">Clinical infrastructure built for <em>advanced care</em></h2>
+        <p class="section-sub">High-acuity systems, precision procedures, and comprehensive diagnostics for complex treatment pathways.</p>
+      </div>
+      <div class="row g-4" id="techGrid"></div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="mb-5 fade-up">
+        <div class="section-badge">Facilities</div>
+        <h2 class="section-heading">Patient services, comfort, and <em>critical support</em></h2>
+        <p class="section-sub">A broader care environment covering emergency response, accommodation, diagnostics, and rehabilitation.</p>
+      </div>
+      <div class="row g-4" id="facGrid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="mb-5 fade-up">
+        <div class="section-badge">Gallery</div>
+        <h2 class="section-heading">A quick view of the <em>hospital environment</em></h2>
+        <p class="section-sub">A visual section styled with a more editorial layout so it feels closer to the reference design instead of a generic grid.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="mb-5 fade-up">
+        <div class="section-badge">Patient Voices</div>
+        <h2 class="section-heading">Feedback from recent <em>care journeys</em></h2>
+        <p class="section-sub">Review cards keep the premium, soft-surface look used across the rest of the page.</p>
+      </div>
+      <div class="row g-4" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5 fade-up">
+          <div class="section-badge">Location</div>
+          <h2 class="section-heading">Visit the hospital or plan your route with <em>our care desk</em></h2>
+          <p class="section-sub mb-4" id="mapAddress">Apollo Hospital Delhi, New Delhi, India</p>
+          <div class="hero-pill-row">
+            <div class="glass-pill"><i class="bi bi-geo-alt-fill"></i> Landmark hospital location</div>
+            <div class="glass-pill"><i class="bi bi-car-front-fill"></i> Direction support available</div>
+          </div>
+        </div>
+        <div class="col-lg-7 fade-up">
+          <div class="map-card">
+            <iframe id="mapIframe" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-shell fade-up">
+        <h2>Ready to discuss treatment, appointments, or hospital selection?</h2>
+        <p>Our coordination team can help shortlist specialists, arrange consultations, and guide the next step based on your condition and city preference.</p>
+        <div class="cta-actions">
+          <a class="cta-btn primary" href="#enquiryForm"><i class="bi bi-calendar-check"></i> Request Callback</a>
+          <a class="cta-btn outline" href="https://api.whatsapp.com/send?phone=919999999999&text=Hello%20Apollo%20team,%20I%20would%20like%20to%20discuss%20treatment%20options." target="_blank"><i class="bi bi-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-artemis">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="brand-stack mb-4">
+            <img src="img/India-Healthcare-logo.png" class="bg-white p-2 rounded-3" alt="Apollo Hospitals" />
+            <img src="img/India-Healthcare-logo.png" class="bg-white p-2 rounded-3" alt="India Healthcare" />
+          </div>
+          <p class="mb-4">Apollo Health Portal helps patients connect with major hospitals in India for treatment planning, specialist selection, and admission guidance.</p>
+          <p class="mb-2"><i class="bi bi-geo-alt-fill me-2 text-info"></i> <span id="footerAddress">Apollo Hospital Delhi, New Delhi, India</span></p>
+          <p class="mb-2"><i class="bi bi-telephone-fill me-2 text-info"></i> <a href="tel:+919999999999">+91 99999 99999</a></p>
+          <p class="mb-0"><i class="bi bi-envelope-fill me-2 text-info"></i> <a href="mailto:care@apollohealthportal.example">care@apollohealthportal.example</a></p>
+        </div>
+        <div class="col-lg-4">
+          <h5>Quick Links</h5>
+          <div class="link-list">
+            <a href="index.html">Home</a>
+            <a href="doctors.html">Doctors</a>
+            <a href="hospitals.html">Hospitals</a>
+            <a href="specialties.html">Specialties</a>
+            <a href="health-packages.html">Health Packages</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <h5>Need Help Fast?</h5>
+          <p class="mb-3">Message our support desk for appointment help, treatment guidance, and coordination for domestic or international patients.</p>
+          <a class="btn-nav wa d-inline-block" href="https://api.whatsapp.com/send?phone=919999999999&text=Hello%20Apollo%20team,%20I%20need%20help%20with%20a%20hospital%20appointment." target="_blank"><i class="bi bi-whatsapp me-1"></i> Start WhatsApp Chat</a>
+        </div>
+      </div>
+      <div class="footer-mid">Institutional information, treatment options, and specialist availability may vary by hospital and department.</div>
+    </div>
+    <div class="footer-bottom">Copyright 2026 Apollo Health Portal. All rights reserved.</div>
+  </footer>
+
+  <a class="wa-float" href="https://api.whatsapp.com/send?phone=919999999999&text=Hello%20Apollo%20team,%20I%20need%20help%20with%20hospital%20booking." target="_blank"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
+
+  <div class="mobile-footer-bar">
+    <a class="wa-btn" href="https://api.whatsapp.com/send?phone=919999999999&text=Hello%20Apollo%20team,%20I%20need%20help%20with%20hospital%20booking." target="_blank"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
+    <a class="call-btn" href="tel:+919999999999"><i class="bi bi-telephone-fill me-1"></i> Call Now</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var id = parseInt(params.get("id"), 10) || 1;
+      var hospital = HOSPITALS.find(function(item) { return item.id === id; }) || HOSPITALS[0];
+
+      var accreditationItems = [
+        {
+          logo: "JCI",
+          title: "Joint Commission International",
+          desc: "International quality and patient-safety benchmarking across hospital processes and clinical governance.",
+          accent: "linear-gradient(180deg, #6d28d9, #8b5cf6)"
+        },
+        {
+          logo: "NABH",
+          title: "NABH Accreditation",
+          desc: "Validated standards for patient care, safety systems, infection control, and institutional quality programs.",
+          accent: "linear-gradient(180deg, #f59e0b, #f97316)"
+        },
+        {
+          logo: "NABL",
+          title: "NABL Laboratory Standards",
+          desc: "Laboratory services aligned to recognized testing quality, calibration controls, and diagnostic reliability.",
+          accent: "linear-gradient(180deg, #14b8a6, #0f766e)"
+        }
+      ];
+
+      var technologyItems = [
+        { icon: "bi-robot", title: "Robotic Surgery", desc: "Minimally invasive precision systems for advanced surgical procedures.", bg: "#ede9fe", color: "#6d28d9" },
+        { icon: "bi-cpu", title: "High-End Imaging", desc: "Detailed MRI and CT support for complex diagnostics and treatment planning.", bg: "#e0f2fe", color: "#0284c7" },
+        { icon: "bi-heart-pulse", title: "Cardiac Intervention", desc: "Integrated cath lab and specialist support for high-acuity cardiac care.", bg: "#fee2e2", color: "#dc2626" },
+        { icon: "bi-shield-plus", title: "Critical Care", desc: "ICU systems with monitoring, ventilation, and multidisciplinary rapid response.", bg: "#dcfce7", color: "#15803d" },
+        { icon: "bi-flask", title: "Advanced Diagnostics", desc: "Modern pathology and molecular testing for evidence-driven treatment decisions.", bg: "#fef3c7", color: "#b45309" },
+        { icon: "bi-camera-video", title: "Tele Follow-Up", desc: "Remote consult pathways for opinion review and post-treatment continuity.", bg: "#cffafe", color: "#0f766e" }
+      ];
+
+      var facilityItems = [
+        { icon: "bi-ambulance", title: "Emergency Response", desc: "Round-the-clock emergency and trauma support.", bg: "#fee2e2", color: "#dc2626" },
+        { icon: "bi-building", title: "Patient Rooms", desc: "Private and assisted accommodation designed for longer stays.", bg: "#ede9fe", color: "#6d28d9" },
+        { icon: "bi-capsule", title: "In-House Pharmacy", desc: "Medication access and discharge support within the hospital campus.", bg: "#dcfce7", color: "#15803d" },
+        { icon: "bi-droplet", title: "Dialysis & Renal Care", desc: "Specialized infrastructure for renal support and follow-up.", bg: "#e0f2fe", color: "#0284c7" },
+        { icon: "bi-activity", title: "Rehabilitation", desc: "Physiotherapy and guided recovery planning after treatment.", bg: "#fef3c7", color: "#b45309" },
+        { icon: "bi-cup-straw", title: "Clinical Nutrition", desc: "Diet planning aligned to diagnosis, surgery, and recovery needs.", bg: "#fce7f3", color: "#be185d" }
+      ];
+
+      var reviewItems = [
+        { name: "Rahul Sharma", rating: 5, date: "2 weeks ago", text: "Very strong clinical coordination and a professional hospital environment. Our treatment journey felt structured from the first consultation.", avatar: "https://i.pravatar.cc/100?img=12" },
+        { name: "Priya Patel", rating: 5, date: "1 month ago", text: "The hospital support team helped us move quickly between departments and the specialists explained the plan clearly.", avatar: "https://i.pravatar.cc/100?img=32" },
+        { name: "Amit Verma", rating: 4, date: "2 months ago", text: "Good infrastructure, efficient scheduling, and experienced doctors for a complex case that needed coordinated care.", avatar: "https://i.pravatar.cc/100?img=53" }
+      ];
+
+      var galleryItems = [
+        { src: hospital.img, label: hospital.name + " Exterior", size: "large" },
+        { src: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&h=500&fit=crop", label: "Reception", size: "large" },
+        { src: "https://images.unsplash.com/photo-1587351021759-3772687fe598?w=500&h=500&fit=crop", label: "Operating Theatre", size: "small" },
+        { src: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&h=500&fit=crop", label: "Patient Room", size: "small" },
+        { src: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&h=500&fit=crop", label: "Critical Care", size: "small" },
+        { src: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=500&h=500&fit=crop", label: "Diagnostics", size: "small" }
+      ];
+
+      function starMarkup(rating) {
+        var full = Math.floor(rating);
+        var half = rating - full >= 0.5 ? 1 : 0;
+        var html = "";
+        for (var i = 0; i < full; i++) html += '<i class="bi bi-star-fill"></i>';
+        if (half) html += '<i class="bi bi-star-half"></i>';
+        for (var j = full + half; j < 5; j++) html += '<i class="bi bi-star"></i>';
+        return html;
+      }
+
+      document.title = hospital.name + " - Apollo Health Portal";
+      document.getElementById("breadcrumbCurrent").textContent = hospital.name;
+      document.getElementById("heroTitle").textContent = hospital.name;
+      document.getElementById("hospitalCity").textContent = hospital.city;
+      document.getElementById("heroSubName").textContent = (hospital.city || "Flagship") + " Multispecialty Hospital";
+      document.getElementById("heroDesc").textContent = hospital.desc;
+      document.getElementById("heroBeds").textContent = hospital.beds + "+";
+      document.getElementById("heroDoctors").textContent = hospital.doctors + "+";
+      document.getElementById("heroYears").textContent = (new Date().getFullYear() - hospital.established) + "+";
+      document.getElementById("aboutImg").src = hospital.img;
+      document.getElementById("aboutImg").alt = hospital.name;
+      document.getElementById("aboutNameH").textContent = hospital.name;
+      document.getElementById("aboutDesc").textContent = hospital.desc;
+      document.getElementById("aboutBeds").textContent = hospital.beds + "+";
+      document.getElementById("aboutDoctors").textContent = hospital.doctors + "+";
+      document.getElementById("aboutDepartments").textContent = hospital.depts + "+";
+      document.getElementById("mapAddress").textContent = hospital.name + ", " + hospital.city + ", India";
+      document.getElementById("footerAddress").textContent = hospital.name + ", " + hospital.city + ", India";
+
+      document.getElementById("ratingDisplay").innerHTML =
+        '<div class="glass-pill"><i class="bi bi-star-fill"></i><span>' + hospital.rating + " / 5 Rating</span></div>" +
+        '<div class="glass-pill"><i class="bi bi-patch-check-fill"></i><span>JCI Accredited</span></div>' +
+        '<div class="glass-pill"><i class="bi bi-shield-check"></i><span>NABH Standards</span></div>';
+
+      document.getElementById("countersBar").innerHTML =
+        '<div class="col-6 col-lg-3"><div class="stat-box"><span class="num">' + hospital.beds + '+</span><span class="lbl">Beds</span></div></div>' +
+        '<div class="col-6 col-lg-3"><div class="stat-box"><span class="num">' + hospital.doctors + '+</span><span class="lbl">Doctors</span></div></div>' +
+        '<div class="col-6 col-lg-3"><div class="stat-box"><span class="num">' + hospital.depts + '+</span><span class="lbl">Departments</span></div></div>' +
+        '<div class="col-6 col-lg-3"><div class="stat-box"><span class="num">' + hospital.established + '</span><span class="lbl">Established</span></div></div>';
+
+      var accredGrid = document.getElementById("accredGrid");
+      accreditationItems.forEach(function(item) {
+        var col = document.createElement("div");
+        col.className = "col-lg-4 fade-up";
+        col.innerHTML =
+          '<div class="info-card">' +
+            '<div class="accent" style="background:' + item.accent + '"></div>' +
+            '<div class="body">' +
+              '<div class="logo-badge"><div class="text-logo">' + item.logo + '</div></div>' +
+              '<div><h6>' + item.title + '</h6><p>' + item.desc + '</p></div>' +
+            '</div>' +
+          '</div>';
+        accredGrid.appendChild(col);
+      });
+
+      var idxMap = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4 };
+      var hospitalIdx = idxMap[id] !== undefined ? idxMap[id] : 0;
+      var startIdx = (hospitalIdx * 4) % SPECIALTIES.length;
+      var assignedSpecs = [];
+      for (var s = 0; s < Math.min(SPECIALTIES.length, hospital.depts); s++) {
+        assignedSpecs.push(SPECIALTIES[(startIdx + s) % SPECIALTIES.length]);
+      }
+      assignedSpecs.sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+      var deptGrid = document.getElementById("deptGrid");
+      assignedSpecs.forEach(function(spec) {
+        var col = document.createElement("div");
+        col.className = "col-6 col-md-4 col-lg-3 fade-up";
+        col.innerHTML =
+          '<div class="spec-card">' +
+            '<div class="icon-shell" style="background:' + spec.bg + '; color:' + spec.color + '"><i class="bi ' + spec.icon + '"></i></div>' +
+            '<h6>' + spec.name + '</h6>' +
+            '<p>' + spec.desc + '</p>' +
+          '</div>';
+        deptGrid.appendChild(col);
+      });
+
+      var matchedDoctors = DOCTORS.filter(function(doc) {
+        return doc.hospital && doc.hospital.indexOf(hospital.name) !== -1;
+      });
+      var doctorsToShow = matchedDoctors.length ? matchedDoctors : DOCTORS.slice(0, 4);
+      var docTrack = document.getElementById("docSliderTrack");
+      doctorsToShow.forEach(function(doc) {
+        var card = document.createElement("div");
+        card.className = "doc-card fade-up";
+        card.innerHTML =
+          '<div class="doc-cover">' +
+            '<img src="' + doc.img + '" alt="' + doc.name + '" loading="lazy" />' +
+            '<div class="doc-tag">' + doc.specialty + '</div>' +
+            '<div class="doc-online">' + (doc.available ? "Available" : "On Request") + '</div>' +
+          '</div>' +
+          '<div class="doc-body">' +
+            '<div class="doc-name">' + doc.name + '</div>' +
+            '<div class="doc-meta">' + doc.qual + '<br>' + doc.exp + " | " + doc.city + '</div>' +
+            '<a class="doc-book" href="booking.html"><i class="bi bi-calendar-check"></i> Book Consultation</a>' +
+          '</div>';
+        docTrack.appendChild(card);
+      });
+
+      var techGrid = document.getElementById("techGrid");
+      technologyItems.forEach(function(item) {
+        var col = document.createElement("div");
+        col.className = "col-6 col-lg-4 fade-up";
+        col.innerHTML =
+          '<div class="tech-card">' +
+            '<div class="icon-shell" style="background:' + item.bg + '; color:' + item.color + '"><i class="bi ' + item.icon + '"></i></div>' +
+            '<h6>' + item.title + '</h6>' +
+            '<p>' + item.desc + '</p>' +
+          '</div>';
+        techGrid.appendChild(col);
+      });
+
+      var facGrid = document.getElementById("facGrid");
+      facilityItems.forEach(function(item) {
+        var col = document.createElement("div");
+        col.className = "col-6 col-lg-4 fade-up";
+        col.innerHTML =
+          '<div class="fac-card">' +
+            '<div class="icon-shell" style="background:' + item.bg + '; color:' + item.color + '"><i class="bi ' + item.icon + '"></i></div>' +
+            '<h6>' + item.title + '</h6>' +
+            '<p>' + item.desc + '</p>' +
+          '</div>';
+        facGrid.appendChild(col);
+      });
+
+      var galleryGrid = document.getElementById("galleryGrid");
+      galleryItems.forEach(function(item) {
+        var div = document.createElement("div");
+        div.className = "gallery-item " + item.size + " fade-up";
+        div.innerHTML = '<img src="' + item.src + '" alt="' + item.label + '" loading="lazy" />';
+        galleryGrid.appendChild(div);
+      });
+
+      var reviewGrid = document.getElementById("reviewGrid");
+      reviewItems.forEach(function(item) {
+        var col = document.createElement("div");
+        col.className = "col-lg-4 fade-up";
+        col.innerHTML =
+          '<div class="review-card">' +
+            '<div class="review-head">' +
+              '<img src="' + item.avatar + '" alt="' + item.name + '" />' +
+              '<div><h6 class="mb-1">' + item.name + '</h6><p class="mb-0">' + item.date + '</p></div>' +
+            '</div>' +
+            '<div class="review-stars">' + starMarkup(item.rating) + '</div>' +
+            '<p>"' + item.text + '"</p>' +
+          '</div>';
+        reviewGrid.appendChild(col);
+      });
+
+      document.getElementById("mapIframe").src =
+        "https://www.google.com/maps?q=" + encodeURIComponent(hospital.name + " " + hospital.city + " India") + "&output=embed";
+
+      var fadeItems = document.querySelectorAll(".fade-up");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        fadeItems.forEach(function(el) { observer.observe(el); });
+      } else {
+        fadeItems.forEach(function(el) { el.classList.add("visible"); });
+      }
+    })();
+  </script>
+</body>
+</html>

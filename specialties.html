@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Specialties — Apollo Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+</head>
+<body>
+
+<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+<nav class="portal-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html"><img src="img/India-Healthcare-logo.png" alt="Apollo" /></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Doctors <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="doctors.html">All Doctors</a>
+            <a href="doctors.html?specialty=cardiology">Cardiology</a>
+            <a href="doctors.html?specialty=neurology">Neurology</a>
+            <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+            <a href="doctors.html?specialty=oncology">Oncology</a>
+            <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+            <div class="divider"></div>
+            <a href="specialties.html">All Specialties</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Hospitals <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="hospitals.html">All Hospitals</a>
+            <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+            <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+            <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+            <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+            <a href="hospital-profile.html?id=5">Apollo Noida</a>
+          </div>
+        </li>
+        <li><a href="specialties.html" class="active">Specialties</a></li>
+        <li><a href="health-packages.html">Health Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="d-lg-none"><a href="login.html">Login</a></li>
+        <li class="d-lg-none"><a href="register.html">Register</a></li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="portal-hero">
+  <div class="hero-orb"></div>
+  <div class="container hero-content">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
+        <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
+        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">All Specialties</li>
+      </ol>
+    </nav>
+    <div class="hero-badge fade-up"><i class="bi bi-grid-3x3-gap"></i> Medical Specialties</div>
+    <h1 class="hero-title fade-up">Medical Specialties</h1>
+    <p class="hero-subtitle fade-up">Browse all medical specialties and find the right specialist for your needs</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=cardiology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#FEE2E2;color:#EF4444"><i class="bi bi-heart-pulse-fill"></i></div>
+            <h6>Cardiology</h6>
+            <p>Heart &amp; cardiovascular system</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">45+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=neurology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#DBEAFE;color:#3B82F6"><i class="bi bi-cpu"></i></div>
+            <h6>Neurology</h6>
+            <p>Brain &amp; nervous system</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">32+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=orthopedics" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#EDE9FE;color:#8B5CF6"><i class="bi bi-person-wheelchair"></i></div>
+            <h6>Orthopedics</h6>
+            <p>Bones, joints &amp; muscles</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">38+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=dermatology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#FED7AA;color:#F97316"><i class="bi bi-hand-index-thumb"></i></div>
+            <h6>Dermatology</h6>
+            <p>Skin, hair &amp; nails</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">28+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=pediatrics" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#FCE7F3;color:#EC4899"><i class="bi bi-emoji-smile"></i></div>
+            <h6>Pediatrics</h6>
+            <p>Child health &amp; development</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">35+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=ent" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#CCFBF1;color:#14B8A6"><i class="bi bi-ear"></i></div>
+            <h6>ENT</h6>
+            <p>Ear, nose &amp; throat</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">22+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=gynecology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#FCE4EC;color:#E91E63"><i class="bi bi-gender-female"></i></div>
+            <h6>Gynecology</h6>
+            <p>Women's health</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">30+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=oncology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#EDE9FE;color:#7C3AED"><i class="bi bi-capsule"></i></div>
+            <h6>Oncology</h6>
+            <p>Cancer treatment &amp; care</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">26+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=dentistry" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#E0F2FE;color:#0EA5E9"><i class="bi bi-heart"></i></div>
+            <h6>Dentistry</h6>
+            <p>Oral &amp; dental health</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">18+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=ophthalmology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#D1FAE5;color:#10B981"><i class="bi bi-eye"></i></div>
+            <h6>Ophthalmology</h6>
+            <p>Eye care &amp; surgery</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">24+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=psychiatry" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#FEF3C7;color:#F59E0B"><i class="bi bi-brain"></i></div>
+            <h6>Psychiatry</h6>
+            <p>Mental health &amp; wellness</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">16+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=urology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#E0E7FF;color:#6366F1"><i class="bi bi-shield-plus"></i></div>
+            <h6>Urology</h6>
+            <p>Urinary tract &amp; kidneys</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">20+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=gastroenterology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#DCFCE7;color:#22C55E"><i class="bi bi-lungs"></i></div>
+            <h6>Gastroenterology</h6>
+            <p>Digestive system</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">27+ Doctors</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="doctors.html?specialty=pulmonology" class="text-decoration-none">
+          <div class="specialty-card fade-up">
+            <div class="spec-icon" style="background:#CFFAFE;color:#06B6D4"><i class="bi bi-wind"></i></div>
+            <h6>Pulmonology</h6>
+            <p>Respiratory system</p>
+            <span class="badge bg-primary-light text-primary-custom mt-2">19+ Doctors</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-gradient-primary">
+  <div class="container text-center text-white py-4">
+    <h2 class="fw-bold mb-2 fs-1">Need Help Choosing a Specialist?</h2>
+    <p class="mb-4 fs-5 opacity-75">Our team can help you find the right doctor for your medical needs.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="doctors.html" class="btn btn-light btn-lg rounded-pill px-5 fw-bold"><i class="bi bi-search me-2"></i>Find a Doctor</a>
+      <a href="tel:+919990366199" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold"><i class="bi bi-telephone me-2"></i>Speak to Us</a>
+    </div>
+  </div>
+</section>
+
+<footer class="portal-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="img/India-Healthcare-logo.png" style="height:40px;background:white;padding:6px 12px;border-radius:10px" alt="Apollo" />
+        <p class="mt-3 small pe-lg-4">Apollo Hospitals, established in 1983, is one of India's largest and most respected healthcare networks, known for state-of-the-art infrastructure and advanced medical technology.</p>
+        <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>Sarita Vihar, Delhi Mathura Road, New Delhi - 110076</p>
+        <p class="small"><i class="bi bi-telephone-fill text-primary-custom me-2"></i><a href="tel:+919990366199" style="color:rgba(255,255,255,0.6);text-decoration:none">+91-9990366199</a></p>
+        <p class="small"><i class="bi bi-envelope-fill text-primary-custom me-2"></i><a href="mailto:indiahealthcare2025@gmail.com" style="color:rgba(255,255,255,0.6);text-decoration:none">indiahealthcare2025@gmail.com</a></p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="health-packages.html">Health Packages</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Doctors</h5>
+        <a href="doctors.html?specialty=cardiology">Cardiology</a>
+        <a href="doctors.html?specialty=neurology">Neurology</a>
+        <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+        <a href="doctors.html?specialty=oncology">Oncology</a>
+        <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+        <a href="doctors.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Hospitals</h5>
+        <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+        <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+        <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+        <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+        <a href="hospital-profile.html?id=5">Apollo Noida</a>
+        <a href="hospitals.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Support</h5>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">Copyrights &copy; 2026 Apollo Health Portal. All Rights Reserved. | Powered by India Healthcare LLP</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-nav">
+  <a href="index.html"><i class="bi bi-house-door"></i>Home</a>
+  <a href="doctors.html"><i class="bi bi-search"></i>Search</a>
+  <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+  <a href="login.html"><i class="bi bi-person"></i>Login</a>
+  <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
+</div>
+
+<button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed" style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

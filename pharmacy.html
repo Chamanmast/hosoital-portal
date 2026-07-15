@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy — Apollo Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+  <style>
+    .pharm-cat-card { background: white; border-radius: var(--radius); padding: 20px 16px; text-align: center; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-100); cursor: pointer; height: 100%; }
+    .pharm-cat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .pharm-cat-card .cat-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 24px; }
+    .pharm-cat-card h6 { font-size: 13px; font-weight: 600; margin-bottom: 0; }
+    .product-card { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-100); height: 100%; }
+    .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .product-card .prod-img { height: 180px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 56px; color: var(--gray-300); }
+    .product-card .prod-body { padding: 14px 16px; }
+    .product-card .prod-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .product-card .prod-desc { font-size: 12px; color: var(--gray-500); margin-bottom: 6px; }
+    .product-card .prod-mrp { font-size: 13px; color: var(--gray-400); text-decoration: line-through; }
+    .product-card .prod-price { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .product-card .prod-disc { font-size: 12px; color: var(--secondary); font-weight: 600; }
+    .product-card .prod-footer { padding: 12px 16px; border-top: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
+    .step-card { text-align: center; padding: 24px 16px; background: white; border-radius: var(--radius); border: 1px solid var(--gray-100); height: 100%; }
+    .step-card .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 18px; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+<nav class="portal-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html"><img src="img/India-Healthcare-logo.png" alt="Apollo" /></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Doctors <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="doctors.html">All Doctors</a>
+            <a href="doctors.html?specialty=cardiology">Cardiology</a>
+            <a href="doctors.html?specialty=neurology">Neurology</a>
+            <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+            <a href="doctors.html?specialty=oncology">Oncology</a>
+            <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+            <div class="divider"></div>
+            <a href="specialties.html">All Specialties</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Hospitals <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="hospitals.html">All Hospitals</a>
+            <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+            <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+            <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+            <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+            <a href="hospital-profile.html?id=5">Apollo Noida</a>
+          </div>
+        </li>
+        <li><a href="specialties.html">Specialties</a></li>
+        <li><a href="health-packages.html">Health Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="d-lg-none"><a href="login.html">Login</a></li>
+        <li class="d-lg-none"><a href="register.html">Register</a></li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="portal-hero">
+  <div class="hero-orb"></div>
+  <div class="container hero-content">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
+        <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
+        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">Pharmacy</li>
+      </ol>
+    </nav>
+    <div class="hero-badge fade-up"><i class="bi bi-capsule"></i> Medicine Delivery</div>
+    <h1 class="hero-title fade-up">Apollo <span class="gold">Pharmacy</span></h1>
+    <p class="hero-subtitle fade-up">Genuine medicines delivered to your doorstep</p>
+  </div>
+</section>
+
+<section class="py-5" style="margin-top:-30px">
+  <div class="container">
+    <div class="row justify-content-center mb-4 fade-up">
+      <div class="col-lg-8">
+        <div class="input-group shadow-sm" style="border-radius:60px;overflow:hidden;border:2px solid var(--gray-200)">
+          <span class="input-group-text bg-white border-0 ps-4"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" class="form-control border-0 py-3" placeholder="Search for medicines, health products..." id="pharmSearch" style="font-size:15px" />
+          <button class="btn btn-primary-custom rounded-pill m-1 px-4">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-4 fade-up">
+      <span class="section-tag"><i class="bi bi-grid-3x3-gap"></i> Categories</span>
+      <h2 class="section-title">Shop by <em>Category</em></h2>
+    </div>
+    <div class="row g-3 mb-5" id="pharmCategoryGrid"></div>
+
+    <div class="text-center mb-4 fade-up">
+      <span class="section-tag"><i class="bi bi-box"></i> Products</span>
+      <h2 class="section-title">Featured <em>Products</em></h2>
+    </div>
+    <div class="row g-4 mb-5" id="productGrid"></div>
+
+    <div class="text-center mb-4 fade-up">
+      <span class="section-tag"><i class="bi bi-truck"></i> How to Order</span>
+      <h2 class="section-title">Order in <em>4 Simple Steps</em></h2>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="step-card"><div class="step-num">1</div><h6 class="fw-bold small">Search Medicine</h6><p class="small text-muted mb-0">Find your medicine by name or category</p></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="step-card"><div class="step-num">2</div><h6 class="fw-bold small">Upload Prescription</h6><p class="small text-muted mb-0">Upload prescription for prescription items</p></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="step-card"><div class="step-num">3</div><h6 class="fw-bold small">Place Order</h6><p class="small text-muted mb-0">Choose delivery address and pay securely</p></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="step-card"><div class="step-num">4</div><h6 class="fw-bold small">Get Delivery</h6><p class="small text-muted mb-0">Free delivery in 2-4 hours within city</p></div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="bg-white rounded-4 p-4 text-center border" style="border-color:var(--gray-100)">
+          <div style="width:56px;height:56px;border-radius:50%;background:var(--secondary-light);color:var(--secondary);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:24px"><i class="bi bi-truck"></i></div>
+          <h6 class="fw-bold">Free Delivery</h6>
+          <p class="small text-muted mb-0">Free delivery on orders above &#8377;500. Same-day delivery available.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bg-white rounded-4 p-4 text-center border" style="border-color:var(--gray-100)">
+          <div style="width:56px;height:56px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:24px"><i class="bi bi-shield-check"></i></div>
+          <h6 class="fw-bold">100% Genuine</h6>
+          <p class="small text-muted mb-0">All medicines are sourced directly from licensed manufacturers.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bg-white rounded-4 p-4 text-center border" style="border-color:var(--gray-100)">
+          <div style="width:56px;height:56px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:24px"><i class="bi bi-headset"></i></div>
+          <h6 class="fw-bold">Expert Support</h6>
+          <p class="small text-muted mb-0">Consult our pharmacists for medicine advice. Available 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-tag"><i class="bi bi-question-circle"></i> FAQ</span>
+      <h2 class="section-title">Pharmacy <em>FAQs</em></h2>
+      <p class="section-subtitle mx-auto">Common questions about ordering medicines online</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item fade-up"><button class="faq-q">Do I need a prescription to order medicines? <i class="bi bi-chevron-down"></i></button><div class="faq-a">Prescription medicines require a valid prescription from a registered doctor. Over-the-counter (OTC) products can be ordered without prescription.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">How long does delivery take? <i class="bi bi-chevron-down"></i></button><div class="faq-a">Same-day delivery within 2-4 hours in major cities. Next-day delivery for other locations. Free delivery on orders above &#8377;500.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">Can I return medicines? <i class="bi bi-chevron-down"></i></button><div class="faq-a">Due to hygiene regulations, medicines cannot be returned once delivered. Please check your order carefully at the time of delivery.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">Are the medicines genuine? <i class="bi bi-chevron-down"></i></button><div class="faq-a">All medicines are sourced directly from licensed manufacturers and pass through our quality check. We guarantee 100% genuine products.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">How do I upload my prescription? <i class="bi bi-chevron-down"></i></button><div class="faq-a">You can upload a photo or PDF of your prescription at checkout. Our pharmacy team will verify it before processing the order.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">What payment methods are accepted? <i class="bi bi-chevron-down"></i></button><div class="faq-a">We accept credit/debit cards, UPI, net banking, and cash on delivery. All payments are 100% secure and encrypted.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-gradient-primary">
+  <div class="container text-center text-white py-4">
+    <h2 class="fw-bold mb-2 fs-1">Need Medicines Urgently?</h2>
+    <p class="mb-4 fs-5 opacity-75">Order now and get same-day delivery in your city.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="#" class="btn btn-light btn-lg rounded-pill px-5 fw-bold" onclick="document.getElementById('pharmSearch').focus();return false"><i class="bi bi-search me-2"></i>Search Medicines</a>
+      <a href="https://api.whatsapp.com/send?phone=919990366199&text=Hello%2C%20I%20need%20to%20order%20medicines" target="_blank" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold"><i class="bi bi-whatsapp me-2"></i>Order on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="portal-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="img/India-Healthcare-logo.png" style="height:40px;background:white;padding:6px 12px;border-radius:10px" alt="Apollo" />
+        <p class="mt-3 small pe-lg-4">Apollo Hospitals, established in 1983, is one of India's largest and most respected healthcare networks, known for state-of-the-art infrastructure and advanced medical technology.</p>
+        <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>Sarita Vihar, Delhi Mathura Road, New Delhi - 110076</p>
+        <p class="small"><i class="bi bi-telephone-fill text-primary-custom me-2"></i><a href="tel:+919990366199" style="color:rgba(255,255,255,0.6);text-decoration:none">+91-9990366199</a></p>
+        <p class="small"><i class="bi bi-envelope-fill text-primary-custom me-2"></i><a href="mailto:indiahealthcare2025@gmail.com" style="color:rgba(255,255,255,0.6);text-decoration:none">indiahealthcare2025@gmail.com</a></p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="health-packages.html">Health Packages</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Doctors</h5>
+        <a href="doctors.html?specialty=cardiology">Cardiology</a>
+        <a href="doctors.html?specialty=neurology">Neurology</a>
+        <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+        <a href="doctors.html?specialty=oncology">Oncology</a>
+        <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+        <a href="doctors.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Hospitals</h5>
+        <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+        <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+        <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+        <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+        <a href="hospital-profile.html?id=5">Apollo Noida</a>
+        <a href="hospitals.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Support</h5>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">Copyrights &copy; 2026 Apollo Health Portal. All Rights Reserved. | Powered by India Healthcare LLP</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-nav">
+  <a href="index.html"><i class="bi bi-house-door"></i>Home</a>
+  <a href="doctors.html"><i class="bi bi-search"></i>Search</a>
+  <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+  <a href="login.html"><i class="bi bi-person"></i>Login</a>
+  <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
+</div>
+
+<button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed" style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function() {
+  var categories = [
+    { name: 'Prescription', icon: 'bi-file-text', bg: '#FEE2E2', color: '#EF4444' },
+    { name: 'OTC & Wellness', icon: 'bi-capsule', bg: '#DBEAFE', color: '#3B82F6' },
+    { name: 'Vitamins', icon: 'bi-droplet', bg: '#DCFCE7', color: '#16A34A' },
+    { name: 'Baby Care', icon: 'bi-emoji-smile', bg: '#FCE7F3', color: '#EC4899' },
+    { name: 'Personal Care', icon: 'bi-hand-index-thumb', bg: '#EDE9FE', color: '#8B5CF6' },
+    { name: 'Diabetes Care', icon: 'bi-activity', bg: '#FEF3C7', color: '#F59E0B' },
+    { name: 'Ayurvedic', icon: 'bi-flower2', bg: '#CCFBF1', color: '#14B8A6' },
+    { name: 'Surgical', icon: 'bi-scissors', bg: '#E0E7FF', color: '#6366F1' }
+  ];
+
+  var products = [
+    { name: 'Nexpro RD 40mg', desc: 'Acidity & reflux relief', category: 'Prescription', price: 189, mrp: 245, disc: 23, img: 'bi-capsule' },
+    { name: 'Dolo 650mg', desc: 'Fever & pain relief tablets', category: 'OTC', price: 54, mrp: 68, disc: 20, img: 'bi-capsule' },
+    { name: 'Shelcal 500mg', desc: 'Calcium & Vitamin D3', category: 'Vitamins', price: 168, mrp: 210, disc: 20, img: 'bi-droplet-half' },
+    { name: 'Ceelin Drops 15ml', desc: 'Vitamin C for kids', category: 'Baby Care', price: 95, mrp: 120, disc: 21, img: 'bi-droplet' },
+    { name: 'Accu-Chek Active', desc: 'Blood glucose test strips', category: 'Diabetes Care', price: 1089, mrp: 1299, disc: 16, img: 'bi-activity' },
+    { name: 'Chyawanprash 1kg', desc: 'Dabur Ayurvedic immunity', category: 'Ayurvedic', price: 345, mrp: 425, disc: 19, img: 'bi-flower2' }
+  ];
+
+  var catGrid = document.getElementById('pharmCategoryGrid');
+  if (catGrid) {
+    categories.forEach(function(c) {
+      var col = document.createElement('div');
+      col.className = 'col-4 col-md-3 col-lg';
+      col.innerHTML = '<div class="pharm-cat-card"><div class="cat-icon" style="background:' + c.bg + ';color:' + c.color + '"><i class="bi ' + c.icon + '"></i></div><h6>' + c.name + '</h6></div>';
+      catGrid.appendChild(col);
+    });
+  }
+
+  var prodGrid = document.getElementById('productGrid');
+  if (prodGrid) {
+    products.forEach(function(p) {
+      var col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4';
+      col.innerHTML = '<div class="product-card">' +
+        '<div class="prod-img"><i class="bi ' + p.img + '"></i></div>' +
+        '<div class="prod-body"><div class="prod-name">' + p.name + '</div>' +
+        '<div class="prod-desc">' + p.desc + '</div>' +
+        '<div><span class="prod-price">&#8377;' + p.price + '</span> <span class="prod-mrp ms-1">&#8377;' + p.mrp + '</span> <span class="prod-disc ms-1">' + p.disc + '% off</span></div></div>' +
+        '<div class="prod-footer"><span class="small text-muted"><i class="bi bi-shield-check text-success me-1"></i>Genuine</span><button class="btn btn-sm btn-primary-custom addToCartBtn" data-prod="' + p.name + '"><i class="bi bi-cart-plus"></i> Add</button></div></div>';
+      prodGrid.appendChild(col);
+    });
+
+    document.querySelectorAll('.addToCartBtn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        alert('"' + this.dataset.prod + '" added to cart! Proceed to checkout or continue shopping.');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Apollo Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+  <style>
+    .faq-search { max-width:600px; margin:0 auto 32px; }
+    .faq-category { font-size:18px; font-weight:700; color:var(--dark); margin-bottom:16px; padding-bottom:8px; border-bottom:2px solid var(--primary-light); }
+    .faq-highlight { background: #fef9c3; transition: background 0.3s; }
+  </style>
+</head>
+<body>
+
+<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+<nav class="portal-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html"><img src="img/India-Healthcare-logo.png" alt="Apollo" /></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Doctors <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="doctors.html">All Doctors</a>
+            <a href="doctors.html?specialty=cardiology">Cardiology</a>
+            <a href="doctors.html?specialty=neurology">Neurology</a>
+            <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+            <a href="doctors.html?specialty=oncology">Oncology</a>
+            <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+            <div class="divider"></div>
+            <a href="specialties.html">All Specialties</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Hospitals <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="hospitals.html">All Hospitals</a>
+            <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+            <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+            <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+            <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+            <a href="hospital-profile.html?id=5">Apollo Noida</a>
+          </div>
+        </li>
+        <li><a href="specialties.html">Specialties</a></li>
+        <li><a href="health-packages.html">Health Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="d-lg-none"><a href="login.html">Login</a></li>
+        <li class="d-lg-none"><a href="register.html">Register</a></li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="portal-hero">
+  <div class="hero-orb"></div>
+  <div class="container hero-content">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
+        <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
+        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">FAQ</li>
+      </ol>
+    </nav>
+    <div class="hero-badge fade-up"><i class="bi bi-question-circle"></i> Have Questions?</div>
+    <h1 class="hero-title fade-up">Frequently Asked Questions</h1>
+    <p class="hero-subtitle fade-up">Find answers to common questions about our healthcare services</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="faq-search fade-up">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0 rounded-start-pill ps-3"><i class="bi bi-search text-muted"></i></span>
+        <input type="text" class="form-control border-start-0 rounded-end-pill py-2" id="faqSearch" placeholder="Search FAQs..." style="font-size:15px" />
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="fade-up">
+          <h3 class="faq-category"><i class="bi bi-calendar-check text-primary-custom me-2"></i>Appointments</h3>
+          <div class="faq-item" data-search="appointment book schedule cancel reschedule">
+            <button class="faq-q">How do I book an appointment? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Simply search for a doctor or hospital on our platform, select your preferred date and time slot, provide your details, and confirm your booking. You'll receive an instant confirmation via email and SMS.</div>
+          </div>
+          <div class="faq-item" data-search="appointment cancel reschedule change">
+            <button class="faq-q">Can I cancel or reschedule an appointment? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Yes, you can cancel or reschedule your appointment up to 24 hours before the scheduled time. Log into your account, go to My Appointments, and select the appointment you wish to modify.</div>
+          </div>
+          <div class="faq-item" data-search="appointment fee cost payment">
+            <button class="faq-q">Is there a fee for booking an appointment? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Booking an appointment is free of charge. You pay the consultation fee directly to the hospital or doctor at the time of your visit, or online for video consultations.</div>
+          </div>
+          <div class="faq-item" data-search="appointment walk-in without booking">
+            <button class="faq-q">Can I walk in without an appointment? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">While walk-ins are accepted at most Apollo hospitals, we recommend booking an appointment in advance to minimize waiting time and ensure the doctor's availability.</div>
+          </div>
+          <div class="faq-item" data-search="appointment document required need bring">
+            <button class="faq-q">What documents should I bring to my appointment? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Please bring your appointment confirmation, photo ID, previous medical records, prescription slips, and any relevant diagnostic reports or lab test results.</div>
+          </div>
+        </div>
+
+        <div class="mt-5 fade-up">
+          <h3 class="faq-category"><i class="bi bi-camera-video text-primary-custom me-2"></i>Telemedicine</h3>
+          <div class="faq-item" data-search="telemedicine video consultation online">
+            <button class="faq-q">How does a video consultation work? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">After booking a video consultation, you will receive a link to join the virtual meeting. You'll need a stable internet connection, a device with a camera and microphone, and a quiet space. The consultation works just like an in-person visit.</div>
+          </div>
+          <div class="faq-item" data-search="telemedicine prescription online medicine">
+            <button class="faq-q">Can I get a prescription through telemedicine? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Yes, doctors can issue electronic prescriptions after a video consultation. These prescriptions are valid and can be used to purchase medicines from any pharmacy, including Apollo Pharmacy.</div>
+          </div>
+          <div class="faq-item" data-search="telemedicine follow-up video">
+            <button class="faq-q">Are follow-up consultations available online? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Yes, many doctors offer follow-up consultations via video. This is especially convenient for reviewing test results, monitoring ongoing conditions, and adjusting treatment plans.</div>
+          </div>
+        </div>
+
+        <div class="mt-5 fade-up">
+          <h3 class="faq-category"><i class="bi bi-credit-card text-primary-custom me-2"></i>Payments &amp; Insurance</h3>
+          <div class="faq-item" data-search="payment method card online insurance">
+            <button class="faq-q">What payment methods are accepted? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">We accept all major credit and debit cards, UPI, net banking, digital wallets, and cash payments at hospital counters. Online payments are processed through a secure, encrypted gateway.</div>
+          </div>
+          <div class="faq-item" data-search="insurance claim cashless reimbursement">
+            <button class="faq-q">Can I use my health insurance at Apollo? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Yes, Apollo hospitals have tie-ups with most major insurance providers for cashless treatment. Please check with the hospital or your insurance provider for specific policy coverage and network hospital status.</div>
+          </div>
+          <div class="faq-item" data-search="payment refund cancellation cancel">
+            <button class="faq-q">How do I get a refund for a cancelled appointment? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Refunds for prepaid appointments are processed within 5-7 business days. The amount is credited back to the original payment method. Contact our support team for assistance with refund requests.</div>
+          </div>
+        </div>
+
+        <div class="mt-5 fade-up">
+          <h3 class="faq-category"><i class="bi bi-globe text-primary-custom me-2"></i>International Patients</h3>
+          <div class="faq-item" data-search="international patient foreign visa travel">
+            <button class="faq-q">What support do you offer for international patients? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Our International Patient Services team provides end-to-end assistance including visa invitation letters, airport transfers, accommodation arrangements, language interpretation, and follow-up care coordination.</div>
+          </div>
+          <div class="faq-item" data-search="international patient visa medical">
+            <button class="faq-q">How do I get a medical visa for treatment in India? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">We provide a formal medical invitation letter that you can use to apply for a medical visa at the Indian embassy or consulate in your country. Our team guides you through the entire visa application process.</div>
+          </div>
+          <div class="faq-item" data-search="international patient cost estimate treatment">
+            <button class="faq-q">Can I get a cost estimate before traveling? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Yes, after reviewing your medical reports, our team will provide a detailed cost estimate covering consultation, treatment, hospital stay, and estimated ancillary expenses. Cost estimates are provided free of charge.</div>
+          </div>
+          <div class="faq-item" data-search="international patient follow-up after return">
+            <button class="faq-q">What happens after I return to my home country? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">We provide complete discharge summaries, medical reports, and follow-up care instructions. Our doctors remain available for telemedicine follow-ups after you return home.</div>
+          </div>
+        </div>
+
+        <div class="mt-5 fade-up">
+          <h3 class="faq-category"><i class="bi bi-info-circle text-primary-custom me-2"></i>General</h3>
+          <div class="faq-item" data-search="general data security privacy">
+            <button class="faq-q">Is my personal and medical data secure? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">Absolutely. We use bank-grade 256-bit SSL encryption to protect your personal and medical data. We comply with all applicable healthcare data privacy regulations including HIPAA and India's Digital Health guidelines.</div>
+          </div>
+          <div class="faq-item" data-search="general emergency ambulance urgent">
+            <button class="faq-q">How do I reach Apollo in case of an emergency? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">For medical emergencies, call our 24/7 emergency helpline at +91-9990366199. Our ambulance services are available round-the-clock and we have dedicated emergency departments at all Apollo hospitals.</div>
+          </div>
+          <div class="faq-item" data-search="general feedback complaint suggestion">
+            <button class="faq-q">How can I provide feedback or file a complaint? <i class="bi bi-chevron-down"></i></button>
+            <div class="faq-a">We value your feedback. You can submit your feedback through the Contact Us page, email us directly, or speak with our patient relations team at any Apollo hospital. All concerns are addressed promptly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-gradient-primary">
+  <div class="container text-center text-white py-4">
+    <h2 class="fw-bold mb-2 fs-1">Still Have Questions?</h2>
+    <p class="mb-4 fs-5 opacity-75">Our support team is here to help you with any queries.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="contact.html" class="btn btn-light btn-lg rounded-pill px-5 fw-bold"><i class="bi bi-envelope me-2"></i>Contact Us</a>
+      <a href="tel:+919990366199" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold"><i class="bi bi-telephone me-2"></i>Call Now</a>
+    </div>
+  </div>
+</section>
+
+<footer class="portal-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="img/India-Healthcare-logo.png" style="height:40px;background:white;padding:6px 12px;border-radius:10px" alt="Apollo" />
+        <p class="mt-3 small pe-lg-4">Apollo Hospitals, established in 1983, is one of India's largest and most respected healthcare networks, known for state-of-the-art infrastructure and advanced medical technology.</p>
+        <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>Sarita Vihar, Delhi Mathura Road, New Delhi - 110076</p>
+        <p class="small"><i class="bi bi-telephone-fill text-primary-custom me-2"></i><a href="tel:+919990366199" style="color:rgba(255,255,255,0.6);text-decoration:none">+91-9990366199</a></p>
+        <p class="small"><i class="bi bi-envelope-fill text-primary-custom me-2"></i><a href="mailto:indiahealthcare2025@gmail.com" style="color:rgba(255,255,255,0.6);text-decoration:none">indiahealthcare2025@gmail.com</a></p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="health-packages.html">Health Packages</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Doctors</h5>
+        <a href="doctors.html?specialty=cardiology">Cardiology</a>
+        <a href="doctors.html?specialty=neurology">Neurology</a>
+        <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+        <a href="doctors.html?specialty=oncology">Oncology</a>
+        <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+        <a href="doctors.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Hospitals</h5>
+        <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+        <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+        <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+        <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+        <a href="hospital-profile.html?id=5">Apollo Noida</a>
+        <a href="hospitals.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Support</h5>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">Copyrights &copy; 2026 Apollo Health Portal. All Rights Reserved. | Powered by India Healthcare LLP</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-nav">
+  <a href="index.html"><i class="bi bi-house-door"></i>Home</a>
+  <a href="doctors.html"><i class="bi bi-search"></i>Search</a>
+  <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+  <a href="login.html"><i class="bi bi-person"></i>Login</a>
+  <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
+</div>
+
+<button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed" style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function() {
+  const searchInput = document.getElementById('faqSearch');
+  const items = document.querySelectorAll('.faq-item');
+  if (!searchInput) return;
+  searchInput.addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    items.forEach(function(item) {
+      const txt = (item.getAttribute('data-search') || '').toLowerCase() + ' ' + (item.querySelector('.faq-q') ? item.querySelector('.faq-q').textContent.toLowerCase() : '') + ' ' + (item.querySelector('.faq-a') ? item.querySelector('.faq-a').textContent.toLowerCase() : '');
+      if (!q || txt.indexOf(q) !== -1) {
+        item.style.display = '';
+        if (q) item.classList.add('faq-highlight'); else item.classList.remove('faq-highlight');
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

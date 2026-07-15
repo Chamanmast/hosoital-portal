@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Hospitals — Apollo Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+  <style>
+    .hospital-card { cursor: default; }
+    .hospital-card .hosp-cover { height: 180px; }
+    .search-input-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .search-input-group input,
+    .search-input-group select { border-radius: 12px; border: 1px solid var(--gray-200); padding: 12px 16px; font-size: 14px; flex: 1; min-width: 180px; }
+    .search-input-group input:focus,
+    .search-input-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,108,189,0.1); outline: none; }
+    .filter-check-list { list-style: none; padding: 0; margin: 0; }
+    .filter-check-list li { margin-bottom: 6px; }
+    .filter-check-list label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray-600); cursor: pointer; }
+    .filter-check-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); border-radius: 4px; cursor: pointer; }
+    .filter-check-list .count { margin-left: auto; font-size: 12px; color: var(--gray-400); }
+    .clear-filters { font-size: 13px; color: var(--primary); cursor: pointer; text-decoration: none; }
+    .clear-filters:hover { text-decoration: underline; }
+    .result-count { font-size: 14px; color: var(--gray-500); margin-bottom: 16px; }
+    .result-count strong { color: var(--dark); }
+    .active-filter-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .active-filter-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: 50px; font-size: 13px; font-weight: 500; }
+    .active-filter-tag .remove { cursor: pointer; font-size: 16px; line-height: 1; }
+    .rating-stars-display { color: var(--accent); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+<nav class="portal-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html"><img src="img/India-Healthcare-logo.png" alt="Apollo" /></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Doctors <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="doctors.html">All Doctors</a>
+            <a href="doctors.html?specialty=cardiology">Cardiology</a>
+            <a href="doctors.html?specialty=neurology">Neurology</a>
+            <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+            <a href="doctors.html?specialty=oncology">Oncology</a>
+            <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+            <div class="divider"></div>
+            <a href="specialties.html">All Specialties</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" class="active">Hospitals <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="hospitals.html">All Hospitals</a>
+            <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+            <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+            <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+            <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+            <a href="hospital-profile.html?id=5">Apollo Noida</a>
+          </div>
+        </li>
+        <li><a href="specialties.html">Specialties</a></li>
+        <li><a href="health-packages.html">Health Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="d-lg-none"><a href="login.html">Login</a></li>
+        <li class="d-lg-none"><a href="register.html">Register</a></li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="portal-hero">
+  <div class="hero-orb"></div>
+  <div class="container hero-content">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
+        <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
+        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">Hospitals</li>
+      </ol>
+    </nav>
+    <div class="hero-badge fade-up"><i class="bi bi-building"></i> Our Network</div>
+    <h1 class="hero-title fade-up">Our <span class="gold">Hospitals</span></h1>
+    <p class="hero-subtitle fade-up">Discover Apollo hospitals across India with world-class infrastructure and expert care</p>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <div class="filter-sidebar" id="filterSidebar">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0">Filters</h6>
+            <a class="clear-filters" id="clearFilters">Clear All</a>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-label">Search</div>
+            <input type="text" class="form-control" id="searchInput" placeholder="Search by name or city..." style="border-radius:10px;font-size:14px;padding:10px 14px" />
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-label">Filter by City</div>
+            <ul class="filter-check-list" id="cityFilters"></ul>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-label">Minimum Rating</div>
+            <ul class="filter-check-list" id="ratingFilters">
+              <li><label><input type="radio" name="ratingFilter" value="0" checked /> Any</label></li>
+              <li><label><input type="radio" name="ratingFilter" value="4.5" /> 4.5 &amp; above</label></li>
+              <li><label><input type="radio" name="ratingFilter" value="4.0" /> 4.0 &amp; above</label></li>
+              <li><label><input type="radio" name="ratingFilter" value="3.5" /> 3.5 &amp; above</label></li>
+            </ul>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-label">Availability</div>
+            <ul class="filter-check-list">
+              <li><label><input type="checkbox" id="emergencyFilter" /> <i class="bi bi- ambulance" style="color:var(--danger)"></i> Emergency Only</label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div class="result-count" id="resultCount">Showing <strong>5</strong> hospitals</div>
+          <div class="active-filter-tags" id="activeFilterTags"></div>
+        </div>
+        <div class="row g-4" id="hospitalGrid"></div>
+        <div class="text-center py-5 d-none" id="noResults">
+          <i class="bi bi-building-x" style="font-size:48px;color:var(--gray-300)"></i>
+          <h5 class="mt-3 fw-bold">No hospitals found</h5>
+          <p class="text-muted">Try adjusting your filters or search query</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="portal-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="img/India-Healthcare-logo.png" style="height:40px;background:white;padding:6px 12px;border-radius:10px" alt="Apollo" />
+        <p class="mt-3 small pe-lg-4">Apollo Hospitals, established in 1983, is one of India's largest and most respected healthcare networks, known for state-of-the-art infrastructure and advanced medical technology.</p>
+        <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>Sarita Vihar, Delhi Mathura Road, New Delhi - 110076</p>
+        <p class="small"><i class="bi bi-telephone-fill text-primary-custom me-2"></i><a href="tel:+919990366199" style="color:rgba(255,255,255,0.6);text-decoration:none">+91-9990366199</a></p>
+        <p class="small"><i class="bi bi-envelope-fill text-primary-custom me-2"></i><a href="mailto:indiahealthcare2025@gmail.com" style="color:rgba(255,255,255,0.6);text-decoration:none">indiahealthcare2025@gmail.com</a></p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="health-packages.html">Health Packages</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Doctors</h5>
+        <a href="doctors.html?specialty=cardiology">Cardiology</a>
+        <a href="doctors.html?specialty=neurology">Neurology</a>
+        <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+        <a href="doctors.html?specialty=oncology">Oncology</a>
+        <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+        <a href="doctors.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Hospitals</h5>
+        <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+        <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+        <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+        <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+        <a href="hospital-profile.html?id=5">Apollo Noida</a>
+        <a href="hospitals.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Support</h5>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">Copyrights &copy; 2026 Apollo Health Portal. All Rights Reserved. | Powered by India Healthcare LLP</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-nav">
+  <a href="index.html"><i class="bi bi-house-door"></i>Home</a>
+  <a href="doctors.html"><i class="bi bi-search"></i>Search</a>
+  <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+  <a href="login.html"><i class="bi bi-person"></i>Login</a>
+  <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
+</div>
+
+<button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed" style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function() {
+  var grid = document.getElementById('hospitalGrid');
+  var resultCount = document.getElementById('resultCount');
+  var noResults = document.getElementById('noResults');
+  var searchInput = document.getElementById('searchInput');
+  var cityFilters = document.getElementById('cityFilters');
+  var ratingRadios = document.querySelectorAll('input[name="ratingFilter"]');
+  var emergencyCheck = document.getElementById('emergencyFilter');
+  var clearBtn = document.getElementById('clearFilters');
+  var activeTags = document.getElementById('activeFilterTags');
+
+  var selectedCities = {};
+
+  function buildCityFilters() {
+    var cities = {};
+    HOSPITALS.forEach(function(h) { cities[h.city] = (cities[h.city] || 0) + 1; });
+    var sorted = Object.keys(cities).sort();
+    cityFilters.innerHTML = '';
+    sorted.forEach(function(city) {
+      var li = document.createElement('li');
+      var label = document.createElement('label');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.value = city;
+      cb.addEventListener('change', function() {
+        selectedCities[city] = cb.checked;
+        render();
+      });
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(' ' + city));
+      var span = document.createElement('span');
+      span.className = 'count';
+      span.textContent = cities[city];
+      label.appendChild(span);
+      li.appendChild(label);
+      cityFilters.appendChild(li);
+    });
+  }
+
+  function getStarsHtml(rating) {
+    var full = Math.floor(rating);
+    var half = rating - full >= 0.5 ? 1 : 0;
+    var html = '<span class="rating-stars-display">';
+    for (var i = 0; i < full; i++) html += '<i class="bi bi-star-fill"></i>';
+    if (half) html += '<i class="bi bi-star-half"></i>';
+    var empty = 5 - full - half;
+    for (var i = 0; i < empty; i++) html += '<i class="bi bi-star"></i>';
+    html += '</span>';
+    return html;
+  }
+
+  function render() {
+    var search = searchInput.value.toLowerCase().trim();
+    var minRating = 0;
+    ratingRadios.forEach(function(r) { if (r.checked) minRating = parseFloat(r.value) || 0; });
+    var emergencyOnly = emergencyCheck.checked;
+
+    var filtered = HOSPITALS.filter(function(h) {
+      if (search && h.name.toLowerCase().indexOf(search) === -1 && h.city.toLowerCase().indexOf(search) === -1) return false;
+      var citySelected = Object.keys(selectedCities).some(function(c) { return selectedCities[c]; });
+      if (citySelected && !selectedCities[h.city]) return false;
+      if (h.rating < minRating) return false;
+      if (emergencyOnly && !h.emergency) return false;
+      return true;
+    });
+
+    var tagsHtml = '';
+    if (search) tagsHtml += '<span class="active-filter-tag">Search: "' + search + '" <span class="remove" data-remove="search">&times;</span></span>';
+    var activeCities = Object.keys(selectedCities).filter(function(c) { return selectedCities[c]; });
+    activeCities.forEach(function(c) {
+      tagsHtml += '<span class="active-filter-tag">' + c + ' <span class="remove" data-remove="city:' + c + '">&times;</span></span>';
+    });
+    if (minRating > 0) tagsHtml += '<span class="active-filter-tag">Rating: ' + minRating + '+ <span class="remove" data-remove="rating">&times;</span></span>';
+    if (emergencyOnly) tagsHtml += '<span class="active-filter-tag">Emergency <span class="remove" data-remove="emergency">&times;</span></span>';
+    activeTags.innerHTML = tagsHtml;
+
+    activeTags.querySelectorAll('.remove').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var key = el.getAttribute('data-remove');
+        if (key === 'search') { searchInput.value = ''; }
+        else if (key === 'rating') { document.querySelector('input[name="ratingFilter"][value="0"]').checked = true; }
+        else if (key === 'emergency') { emergencyCheck.checked = false; }
+        else if (key.indexOf('city:') === 0) {
+          var city = key.replace('city:', '');
+          selectedCities[city] = false;
+          var cbs = cityFilters.querySelectorAll('input[type="checkbox"]');
+          cbs.forEach(function(cb) { if (cb.value === city) cb.checked = false; });
+        }
+        render();
+      });
+    });
+
+    resultCount.innerHTML = 'Showing <strong>' + filtered.length + '</strong> hospital' + (filtered.length !== 1 ? 's' : '');
+    noResults.classList.toggle('d-none', filtered.length > 0);
+
+    grid.innerHTML = '';
+    filtered.forEach(function(h, idx) {
+      var col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4';
+      col.innerHTML =
+        '<div class="hospital-card fade-up" style="animation-delay:' + (idx * 0.1) + 's">' +
+          '<div class="hosp-cover"><img src="' + h.img + '" alt="' + h.name + '" loading="lazy" /></div>' +
+          '<div class="hosp-body">' +
+            '<h5 class="hosp-name">' + h.name + '</h5>' +
+            '<p class="hosp-city"><i class="bi bi-geo-alt-fill"></i>' + h.city + '</p>' +
+            '<div class="hosp-stats">' +
+              '<span>' + getStarsHtml(h.rating) + ' ' + h.rating + '</span>' +
+              '<span><i class="bi bi-grid-3x3-gap text-primary-custom"></i> ' + h.depts + ' Depts</span>' +
+              '<span><i class="bi bi-person-badge text-secondary-custom"></i> ' + h.doctors + '+ Doctors</span>' +
+            '</div>' +
+            '<div class="hosp-badges">' +
+              (h.emergency ? '<span class="badge bg-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>Emergency</span>' : '') +
+              '<span class="badge bg-success">JCI Accredited</span>' +
+              '<span class="badge bg-primary">' + h.beds + ' Beds</span>' +
+            '</div>' +
+            '<a href="hospital-profile.html?id=' + h.id + '" class="btn btn-outline-custom btn-sm w-100 mt-2">View Hospital <i class="bi bi-arrow-right"></i></a>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(col);
+    });
+
+    setTimeout(function() {
+      grid.querySelectorAll('.fade-up').forEach(function(el) { el.classList.add('visible'); });
+    }, 50);
+  }
+
+  searchInput.addEventListener('input', render);
+  ratingRadios.forEach(function(r) { r.addEventListener('change', render); });
+  emergencyCheck.addEventListener('change', render);
+  clearBtn.addEventListener('click', function() {
+    searchInput.value = '';
+    document.querySelector('input[name="ratingFilter"][value="0"]').checked = true;
+    emergencyCheck.checked = false;
+    var cbs = cityFilters.querySelectorAll('input[type="checkbox"]');
+    cbs.forEach(function(cb) { cb.checked = false; selectedCities[cb.value] = false; });
+    render();
+  });
+
+  buildCityFilters();
+  render();
+})();
+</script>
+</body>
+</html>

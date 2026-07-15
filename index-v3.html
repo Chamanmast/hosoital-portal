@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apollo Health Portal — Wellness Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+  <link rel="stylesheet" href="assets/css/home-v3.css" />
+</head>
+<body class="home-v3">
+
+<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+<div class="version-bar">
+  <a href="index.html">V1</a>
+  <a href="index-v2.html">V2</a>
+  <a href="index-v3.html" class="active">V3</a>
+</div>
+
+<nav class="portal-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index-v3.html"><img src="img/India-Healthcare-logo.png" alt="Apollo" /></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <ul class="nav-links">
+        <li><a href="index-v3.html" class="active">Home</a></li>
+        <li>
+          <a href="#">Doctors <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="doctors.html">All Doctors</a>
+            <a href="doctors.html?specialty=cardiology">Cardiology</a>
+            <a href="doctors.html?specialty=neurology">Neurology</a>
+            <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+            <a href="specialties.html">All Specialties</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Hospitals <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="hospitals.html">All Hospitals</a>
+            <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+            <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+            <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+          </div>
+        </li>
+        <li><a href="specialties.html">Specialties</a></li>
+        <li><a href="health-packages.html">Health Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="hero-v3">
+  <div class="hero-v3-blob hero-v3-blob-1"></div>
+  <div class="hero-v3-blob hero-v3-blob-2"></div>
+  <div class="container">
+    <div class="hero-v3-inner">
+      <div>
+        <div class="hero-v3-badge fade-up"><i class="bi bi-heart-pulse-fill"></i> Trusted by 5M+ Patients</div>
+        <h1 class="hero-v3-title fade-up">Healthcare that feels<br><span class="highlight">warm &amp; personal</span></h1>
+        <p class="hero-v3-sub fade-up">Find verified doctors, book appointments, and get expert medical guidance — all in one gentle, easy-to-use platform.</p>
+        <div class="search-pill-v3 fade-up">
+          <select aria-label="City">
+            <option>Select City</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+          </select>
+          <div class="divider-v3"></div>
+          <input type="text" placeholder="Doctor, specialty or condition..." />
+          <a href="doctors.html" class="btn-v3-search"><i class="bi bi-search"></i> Search</a>
+        </div>
+        <div class="hero-v3-chips fade-up">
+          <a href="doctors.html?specialty=cardiology">Cardiology</a>
+          <a href="doctors.html?specialty=neurology">Neurology</a>
+          <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+          <a href="video-consult.html">Video Consult</a>
+          <a href="health-packages.html">Health Packages</a>
+        </div>
+      </div>
+      <div class="hero-v3-visual fade-up">
+        <div class="hero-v3-card-stack">
+          <img class="hero-v3-main-img" src="img/apollo-hospital-delhi.webp" alt="Apollo Hospital" />
+          <div class="hero-v3-float-card card-1">
+            <div class="icon-circle"><i class="bi bi-patch-check-fill"></i></div>
+            <div>
+              <div class="fc-title">JCI Accredited</div>
+              <div class="fc-sub">World-class standards</div>
+            </div>
+          </div>
+          <div class="hero-v3-float-card card-2">
+            <div class="fc-title"><i class="bi bi-star-fill" style="color:var(--v3-coral)"></i> 4.9 Rating</div>
+            <div class="fc-sub">From 2,000+ reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-v3" style="padding-top:0">
+  <div class="container">
+    <div class="stats-soft fade-up">
+      <div class="stat-soft">
+        <div class="icon"><i class="bi bi-person-badge"></i></div>
+        <div class="num"><span class="count-up" data-target="15000">0</span>+</div>
+        <div class="label">Verified Doctors</div>
+      </div>
+      <div class="stat-soft">
+        <div class="icon"><i class="bi bi-building"></i></div>
+        <div class="num"><span class="count-up" data-target="1200">0</span>+</div>
+        <div class="label">Hospitals</div>
+      </div>
+      <div class="stat-soft">
+        <div class="icon"><i class="bi bi-people"></i></div>
+        <div class="num"><span class="count-up" data-target="5000000">0</span>+</div>
+        <div class="label">Happy Patients</div>
+      </div>
+      <div class="stat-soft">
+        <div class="icon"><i class="bi bi-geo-alt"></i></div>
+        <div class="num"><span class="count-up" data-target="100">0</span>+</div>
+        <div class="label">Cities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-v3">
+  <div class="container">
+    <div class="section-v3-head fade-up">
+      <span class="tag">Specialties</span>
+      <h2>Find care by specialty</h2>
+      <p>Explore our bento-style directory of medical specialties</p>
+    </div>
+    <div class="bento-grid fade-up">
+      <a href="specialties.html" class="bento-item featured span-4 tall">
+        <div>
+          <div class="bento-icon" style="background:rgba(255,255,255,0.2);color:#fff"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+          <h4>14+ Specialties</h4>
+          <p>Complete medical care across every major field — from heart to mind.</p>
+        </div>
+        <span style="font-weight:800;font-size:13px;margin-top:16px">Browse all →</span>
+      </a>
+      <a href="doctors.html?specialty=cardiology" class="bento-item span-4">
+        <div class="bento-icon" style="background:#fde8e0;color:#e07a5f"><i class="bi bi-heart-pulse-fill"></i></div>
+        <div><h5>Cardiology</h5><p>Heart &amp; vascular</p></div>
+      </a>
+      <a href="doctors.html?specialty=neurology" class="bento-item span-4">
+        <div class="bento-icon" style="background:#e0f0ea;color:#2d6a4f"><i class="bi bi-cpu"></i></div>
+        <div><h5>Neurology</h5><p>Brain &amp; nerves</p></div>
+      </a>
+      <a href="doctors.html?specialty=orthopedics" class="bento-item span-3">
+        <div class="bento-icon" style="background:#ede9fe;color:#7c3aed"><i class="bi bi-person-wheelchair"></i></div>
+        <div><h5>Orthopedics</h5><p>Bones &amp; joints</p></div>
+      </a>
+      <a href="doctors.html?specialty=pediatrics" class="bento-item span-3">
+        <div class="bento-icon" style="background:#fce7f3;color:#ec4899"><i class="bi bi-emoji-smile"></i></div>
+        <div><h5>Pediatrics</h5><p>Child health</p></div>
+      </a>
+      <a href="doctors.html?specialty=oncology" class="bento-item span-3">
+        <div class="bento-icon" style="background:#fef3c7;color:#d97706"><i class="bi bi-capsule"></i></div>
+        <div><h5>Oncology</h5><p>Cancer care</p></div>
+      </a>
+      <a href="doctors.html?specialty=dermatology" class="bento-item span-3">
+        <div class="bento-icon" style="background:#dbeafe;color:#2563eb"><i class="bi bi-hand-index-thumb"></i></div>
+        <div><h5>Dermatology</h5><p>Skin &amp; hair</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-v3" style="background:#fff;padding:80px 0">
+  <div class="container">
+    <div class="section-v3-head fade-up">
+      <span class="tag">Our Doctors</span>
+      <h2>Meet our specialists</h2>
+      <p>Top-rated doctors ready to help you today</p>
+    </div>
+    <div class="doctors-grid-v3 fade-up">
+      <div class="doctor-v3">
+        <div class="photo"><img src="img/Dr. Neerav Goya.webp" alt="Dr. Neerav Goyal" /><span class="avail">Available</span></div>
+        <div class="info">
+          <div class="name">Dr. Neerav Goyal</div>
+          <div class="spec">Liver Transplant &amp; Hepatology</div>
+          <div class="meta"><i class="bi bi-building"></i> Apollo Delhi · 18 yrs</div>
+        </div>
+        <div class="footer"><span class="fee">&#8377;1,200+</span><a href="doctor-profile.html?id=1" class="btn-v3-sm">Profile</a></div>
+      </div>
+      <div class="doctor-v3">
+        <div class="photo"><img src="img/Dr.-Pranav-Kumar.webp" alt="Dr. Pranav Kumar" /><span class="avail">Available</span></div>
+        <div class="info">
+          <div class="name">Dr. Pranav Kumar</div>
+          <div class="spec">Neurology &amp; Neurosurgery</div>
+          <div class="meta"><i class="bi bi-building"></i> Apollo Delhi · 20 yrs</div>
+        </div>
+        <div class="footer"><span class="fee">&#8377;1,800+</span><a href="doctor-profile.html?id=3" class="btn-v3-sm">Profile</a></div>
+      </div>
+      <div class="doctor-v3">
+        <div class="photo"><img src="img/Yatinder-Kharbanda.jpg" alt="Dr. Yatinder Kharbanda" /><span class="avail">Available</span></div>
+        <div class="info">
+          <div class="name">Dr. Yatinder Kharbanda</div>
+          <div class="spec">Orthopedics &amp; Joint Replacement</div>
+          <div class="meta"><i class="bi bi-building"></i> Apollo Delhi · 22 yrs</div>
+        </div>
+        <div class="footer"><span class="fee">&#8377;1,500+</span><a href="doctor-profile.html?id=4" class="btn-v3-sm">Profile</a></div>
+      </div>
+      <div class="doctor-v3">
+        <div class="photo"><img src="img/dr-anoop-k-ganjoo.jpg" alt="Dr. Anoop K. Ganjoo" /><span class="avail">Available</span></div>
+        <div class="info">
+          <div class="name">Dr. Anoop K. Ganjoo</div>
+          <div class="spec">Cardiology &amp; Cardiothoracic</div>
+          <div class="meta"><i class="bi bi-building"></i> Apollo Delhi · 24 yrs</div>
+        </div>
+        <div class="footer"><span class="fee">&#8377;2,000+</span><a href="doctor-profile.html?id=8" class="btn-v3-sm">Profile</a></div>
+      </div>
+    </div>
+    <div class="text-center mt-4 fade-up">
+      <a href="doctors.html" class="btn-v3-search">View All Doctors <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section-v3">
+  <div class="container">
+    <div class="section-v3-head fade-up">
+      <span class="tag">Hospitals</span>
+      <h2>Our hospital network</h2>
+      <p>World-class facilities across India's major cities</p>
+    </div>
+    <div class="hospitals-row-v3 fade-up">
+      <div class="hospital-v3">
+        <div class="cover"><img src="img/apollo-hospital-delhi.webp" alt="Apollo Delhi" /></div>
+        <div class="body">
+          <div class="name">Apollo Hospital Delhi</div>
+          <div class="loc"><i class="bi bi-geo-alt-fill"></i> Sarita Vihar, New Delhi</div>
+          <div class="tags"><span>JCI</span><span>710 Beds</span><span>Emergency</span></div>
+          <a href="hospital-profile.html?id=1" class="btn-v3-sm">View Hospital</a>
+        </div>
+      </div>
+      <div class="hospital-v3">
+        <div class="cover"><img src="img/apollo-hospital-mumbai.webp" alt="Apollo Mumbai" /></div>
+        <div class="body">
+          <div class="name">Apollo Hospital Mumbai</div>
+          <div class="loc"><i class="bi bi-geo-alt-fill"></i> Mumbai, Maharashtra</div>
+          <div class="tags"><span>NABH</span><span>500 Beds</span><span>Emergency</span></div>
+          <a href="hospital-profile.html?id=2" class="btn-v3-sm">View Hospital</a>
+        </div>
+      </div>
+      <div class="hospital-v3">
+        <div class="cover"><img src="img/apollo-hospital-bangalore.webp" alt="Apollo Bangalore" /></div>
+        <div class="body">
+          <div class="name">Apollo Hospital Bangalore</div>
+          <div class="loc"><i class="bi bi-geo-alt-fill"></i> Bengaluru, Karnataka</div>
+          <div class="tags"><span>JCI</span><span>600 Beds</span><span>Emergency</span></div>
+          <a href="hospital-profile.html?id=3" class="btn-v3-sm">View Hospital</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-v3" style="background:#fff">
+  <div class="container">
+    <div class="section-v3-head fade-up">
+      <span class="tag">Services</span>
+      <h2>Healthcare at your fingertips</h2>
+      <p>Everything you need for complete care</p>
+    </div>
+    <div class="services-pills fade-up">
+      <a href="video-consult.html" class="service-pill"><i class="bi bi-camera-video"></i><span>Video Consult</span></a>
+      <a href="lab-tests.html" class="service-pill"><i class="bi bi-flask"></i><span>Lab Tests</span></a>
+      <a href="pharmacy.html" class="service-pill"><i class="bi bi-capsule"></i><span>Pharmacy</span></a>
+      <a href="health-packages.html" class="service-pill"><i class="bi bi-clipboard2-pulse"></i><span>Checkups</span></a>
+      <div class="service-pill"><i class="bi bi-ambulance"></i><span>Emergency</span></div>
+      <div class="service-pill"><i class="bi bi-house-heart"></i><span>Home Care</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-v3">
+  <div class="container">
+    <div class="testimonial-v3-wrap fade-up">
+      <div class="quote-side">
+        <span class="tag">Testimonials</span>
+        <h3>Stories from our patients</h3>
+        <p>Real experiences from patients who trusted Apollo with their healthcare journey across the globe.</p>
+        <a href="about.html" class="btn-v3-search mt-3" style="display:inline-flex">Read More Stories</a>
+      </div>
+      <div class="testimonial-cards-v3">
+        <div class="testimonial-v3">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="text">"The care I received at Apollo was outstanding. The doctors were incredibly knowledgeable."</p>
+          <div class="author"><img src="https://i.pravatar.cc/100?img=47" alt="Sarah" /><div><div class="name">Sarah Johnson</div><div class="from">Patient from USA</div></div></div>
+        </div>
+        <div class="testimonial-v3">
+          <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="text">"From visa assistance to post-surgery follow-up, everything was handled professionally."</p>
+          <div class="author"><img src="https://i.pravatar.cc/100?img=68" alt="Ahmed" /><div><div class="name">Ahmed Al-Rashid</div><div class="from">Patient from Dubai</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-v3">
+  <div class="container fade-up">
+    <div class="cta-v3">
+      <h2>Ready to take the first step?</h2>
+      <p>Book a free consultation with our medical coordinators — no obligation, just expert guidance.</p>
+      <a href="booking.html" class="btn-v3-white"><i class="bi bi-calendar2-check"></i> Book Appointment</a>
+      <a href="https://api.whatsapp.com/send?phone=919990366199&text=Hello%2C%20I%20need%20healthcare%20assistance" target="_blank" class="btn-v3-ghost"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<footer class="portal-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="img/India-Healthcare-logo.png" style="height:40px;background:white;padding:6px 12px;border-radius:10px" alt="Apollo" />
+        <p class="mt-3 small pe-lg-4">Apollo Hospitals, established in 1983, is one of India's largest and most respected healthcare networks.</p>
+        <p class="small mt-3"><i class="bi bi-telephone-fill text-primary-custom me-2"></i><a href="tel:+919990366199" style="color:rgba(255,255,255,0.6);text-decoration:none">+91-9990366199</a></p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <a href="index-v3.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Specialties</h5>
+        <a href="doctors.html?specialty=cardiology">Cardiology</a>
+        <a href="doctors.html?specialty=neurology">Neurology</a>
+        <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Support</h5>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">Copyrights &copy; 2026 Apollo Health Portal. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-nav">
+  <a href="index-v3.html" class="active"><i class="bi bi-house-door"></i>Home</a>
+  <a href="doctors.html"><i class="bi bi-search"></i>Search</a>
+  <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+  <a href="login.html"><i class="bi bi-person"></i>Login</a>
+  <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
+</div>
+
+<button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed" style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

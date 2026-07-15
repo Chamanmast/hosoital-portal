@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Profile — Apollo Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+  <style>
+    .profile-sidebar .sidebar-name { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+    .profile-sidebar .sidebar-qual { font-size: 13px; color: var(--gray-500); text-align: center; margin-bottom: 8px; }
+    .profile-sidebar .sidebar-rating { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 16px; }
+    .profile-sidebar .sidebar-rating .stars { font-size: 16px; }
+    .profile-sidebar .sidebar-rating .num { font-weight: 700; font-size: 18px; }
+    .profile-sidebar .sidebar-rating .count { font-size: 12px; color: var(--gray-400); }
+    .profile-sidebar .sidebar-fee { text-align: center; font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 16px; }
+    .profile-sidebar .sidebar-fee small { font-size: 14px; font-weight: 400; color: var(--gray-400); }
+    .profile-sidebar .sidebar-label { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+    .profile-sidebar .sidebar-text { font-size: 14px; color: var(--gray-600); margin-bottom: 12px; }
+    .profile-sidebar .sidebar-divider { height: 1px; background: var(--gray-100); margin: 16px 0; }
+    .spec-tag { display: inline-block; padding: 4px 14px; border-radius: 50px; font-size: 12px; font-weight: 500; background: var(--primary-light); color: var(--primary); margin: 3px; }
+    .timeline-item { position: relative; padding-left: 24px; padding-bottom: 20px; }
+    .timeline-item::before { content: ''; position: absolute; left: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+    .timeline-item::after { content: ''; position: absolute; left: 10px; top: 20px; bottom: 0; width: 2px; background: var(--gray-200); }
+    .timeline-item:last-child::after { display: none; }
+    .timeline-item .year { font-size: 12px; color: var(--primary); font-weight: 600; }
+    .timeline-item .title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .timeline-item .desc { font-size: 13px; color: var(--gray-500); }
+    .review-card { padding: 20px; border-radius: 14px; border: 1px solid var(--gray-100); background: var(--white); margin-bottom: 12px; }
+    .review-card .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .review-card .review-header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    .review-card .review-header .name { font-weight: 600; font-size: 14px; }
+    .review-card .review-header .date { font-size: 12px; color: var(--gray-400); }
+    .review-card .review-text { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+    .slot-chip { display: inline-block; padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 500; border: 2px solid var(--gray-200); background: white; margin: 3px; cursor: pointer; transition: var(--transition); }
+    .slot-chip:hover, .slot-chip.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+    .hospital-mini-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--gray-100); margin-bottom: 8px; }
+    .hospital-mini-card img { width: 40px; height: 40px; border-radius: 8px; object-fit: contain; background: white; }
+    .hospital-mini-card .h-name { font-weight: 600; font-size: 14px; margin-bottom: 0; }
+    .hospital-mini-card .h-city { font-size: 12px; color: var(--gray-400); margin-bottom: 0; }
+    .award-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .award-item .award-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .award-item .award-text { font-size: 14px; color: var(--gray-600); }
+    .award-item .award-text strong { color: var(--dark); }
+  </style>
+</head>
+<body>
+
+<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+<nav class="portal-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html"><img src="img/India-Healthcare-logo.png" alt="Apollo" /></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#" class="active">Doctors <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="doctors.html">All Doctors</a>
+            <a href="doctors.html?specialty=cardiology">Cardiology</a>
+            <a href="doctors.html?specialty=neurology">Neurology</a>
+            <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+            <a href="doctors.html?specialty=oncology">Oncology</a>
+            <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+            <div class="divider"></div>
+            <a href="specialties.html">All Specialties</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Hospitals <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="hospitals.html">All Hospitals</a>
+            <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+            <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+            <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+            <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+            <a href="hospital-profile.html?id=5">Apollo Noida</a>
+          </div>
+        </li>
+        <li><a href="specialties.html">Specialties</a></li>
+        <li><a href="health-packages.html">Health Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="d-lg-none"><a href="login.html">Login</a></li>
+        <li class="d-lg-none"><a href="register.html">Register</a></li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="portal-hero">
+  <div class="hero-orb"></div>
+  <div class="container hero-content">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
+        <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
+        <li class="breadcrumb-item"><a href="doctors.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Doctors</a></li>
+        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px" id="breadcrumbName">Doctor Profile</li>
+      </ol>
+    </nav>
+    <div class="hero-badge fade-up"><i class="bi bi-person-badge"></i> Doctor Profile</div>
+    <h1 class="hero-title fade-up" id="pageTitle">Doctor Profile</h1>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="profile-sidebar" id="profileSidebar"></div>
+      </div>
+      <div class="col-lg-8">
+        <div id="profileContent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="portal-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="img/India-Healthcare-logo.png" style="height:40px;background:white;padding:6px 12px;border-radius:10px" alt="Apollo" />
+        <p class="mt-3 small pe-lg-4">Apollo Hospitals, established in 1983, is one of India's largest and most respected healthcare networks.</p>
+        <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>Sarita Vihar, Delhi Mathura Road, New Delhi - 110076</p>
+        <p class="small"><i class="bi bi-telephone-fill text-primary-custom me-2"></i><a href="tel:+919990366199" style="color:rgba(255,255,255,0.6);text-decoration:none">+91-9990366199</a></p>
+        <p class="small"><i class="bi bi-envelope-fill text-primary-custom me-2"></i><a href="mailto:indiahealthcare2025@gmail.com" style="color:rgba(255,255,255,0.6);text-decoration:none">indiahealthcare2025@gmail.com</a></p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a><a href="doctors.html">Find Doctors</a><a href="hospitals.html">Hospitals</a><a href="specialties.html">Specialties</a><a href="health-packages.html">Health Packages</a><a href="blog.html">Blog</a><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Doctors</h5>
+        <a href="doctors.html?specialty=cardiology">Cardiology</a><a href="doctors.html?specialty=neurology">Neurology</a><a href="doctors.html?specialty=orthopedics">Orthopedics</a><a href="doctors.html?specialty=oncology">Oncology</a><a href="doctors.html?specialty=pediatrics">Pediatrics</a><a href="doctors.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Hospitals</h5>
+        <a href="hospital-profile.html?id=1">Apollo Delhi</a><a href="hospital-profile.html?id=2">Apollo Mumbai</a><a href="hospital-profile.html?id=3">Apollo Bangalore</a><a href="hospital-profile.html?id=4">Apollo Hyderabad</a><a href="hospital-profile.html?id=5">Apollo Noida</a><a href="hospitals.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Support</h5>
+        <a href="contact.html">Contact Us</a><a href="faq.html">FAQ</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="login.html">Login</a><a href="register.html">Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p class="mb-0">Copyrights &copy; 2026 Apollo Health Portal. All Rights Reserved.</p></div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-nav">
+  <a href="index.html"><i class="bi bi-house-door"></i>Home</a>
+  <a href="doctors.html" class="active"><i class="bi bi-search"></i>Search</a>
+  <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+  <a href="login.html"><i class="bi bi-person"></i>Login</a>
+  <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
+</div>
+
+<button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed" style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var docId = parseInt(params.get('id')) || 1;
+  var doctor = DOCTORS.find(function(d) { return d.id === docId; });
+  if (!doctor) doctor = DOCTORS[0];
+
+  var specName = '';
+  var specFound = SPECIALTIES.find(function(s) { return s.id === doctor.specialtyId; });
+  if (specFound) specName = specFound.name;
+
+  var hospital = HOSPITALS.find(function(h) { return h.name === doctor.hospital; });
+
+  document.getElementById('breadcrumbName').textContent = doctor.name;
+  document.getElementById('pageTitle').textContent = doctor.name;
+
+  function renderStars(rating) {
+    var full = Math.floor(rating);
+    var half = rating % 1 >= 0.5 ? 1 : 0;
+    var empty = 5 - full - half;
+    var s = '';
+    for (var i = 0; i < full; i++) s += '<i class="bi bi-star-fill"></i>';
+    if (half) s += '<i class="bi bi-star-half"></i>';
+    for (var i = 0; i < empty; i++) s += '<i class="bi bi-star"></i>';
+    return s;
+  }
+
+  var slots = ['09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM'];
+
+  var sidebar = document.getElementById('profileSidebar');
+  sidebar.innerHTML =
+    '<img src="' + (doctor.img || 'https://via.placeholder.com/200?text=Doctor') + '" alt="' + doctor.name + '" class="profile-img" />' +
+    '<div class="sidebar-name">' + doctor.name + '</div>' +
+    '<div class="sidebar-qual">' + doctor.qual + ' &middot; ' + specName + '</div>' +
+    '<div class="sidebar-rating">' +
+      '<span class="stars">' + renderStars(doctor.rating) + '</span>' +
+      '<span class="num">' + doctor.rating + '</span>' +
+      '<span class="count">(' + doctor.reviews + ' reviews)</span>' +
+    '</div>' +
+    '<div class="sidebar-fee">&#8377;' + doctor.fee.toLocaleString() + ' <small>+ Consultation Fee</small></div>' +
+    '<a href="booking.html?doctor=' + doctor.id + '" class="btn btn-primary-custom w-100 justify-content-center mb-3"><i class="bi bi-calendar-check"></i> Book Appointment</a>' +
+    (doctor.available ? '<div class="text-center mb-3"><span class="badge bg-success rounded-pill px-3 py-2"><i class="bi bi-check-circle"></i> Available Today</span></div>' : '<div class="text-center mb-3"><span class="badge bg-secondary rounded-pill px-3 py-2"><i class="bi bi-clock"></i> Next Available: Tomorrow</span></div>') +
+    '<div class="sidebar-divider"></div>' +
+    '<div class="sidebar-label">Available Slots</div>' +
+    '<div class="mb-3" id="slotContainer">' +
+      slots.map(function(s) { return '<span class="slot-chip">' + s + '</span>'; }).join('') +
+    '</div>' +
+    (hospital ? '<div class="sidebar-divider"></div>' +
+      '<div class="sidebar-label">Hospital</div>' +
+      '<div class="hospital-mini-card">' +
+        '<img src="' + (hospital.logo || 'img/India-Healthcare-logo.png') + '" alt="' + hospital.name + '" />' +
+        '<div><p class="h-name">' + hospital.name + '</p><p class="h-city"><i class="bi bi-geo-alt"></i> ' + hospital.city + '</p></div>' +
+      '</div>' : '') +
+    '<div class="sidebar-divider"></div>' +
+    '<div class="sidebar-label">Working Hours</div>' +
+    '<div class="sidebar-text"><i class="bi bi-clock me-1 text-primary-custom"></i> Mon - Sat: 9:00 AM - 5:00 PM</div>' +
+    '<div class="sidebar-text"><i class="bi bi-clock me-1 text-primary-custom"></i> Sun: Emergency Only</div>';
+
+  sidebar.querySelectorAll('.slot-chip').forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      sidebar.querySelectorAll('.slot-chip').forEach(function(c) { c.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+
+  var content = document.getElementById('profileContent');
+
+  content.innerHTML =
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-person-badge me-2 text-primary-custom"></i>About Dr. ' + doctor.name.replace('Dr. ', '') + '</h4>' +
+      '<p class="mb-0" style="font-size:14px;color:var(--gray-600);line-height:1.8">Dr. ' + doctor.name.replace('Dr. ', '') + ' is a renowned ' + specName + ' specialist based at ' + doctor.hospital + ' with ' + doctor.exp + ' of clinical experience. Trained at ' + doctor.edu + ', Dr. ' + doctor.name.replace('Dr. ', '') + ' has successfully treated thousands of patients with complex medical conditions. Known for a compassionate approach and commitment to evidence-based medicine, the doctor is highly regarded by peers and patients alike. Expertise includes advanced diagnostic techniques, minimally invasive procedures, and comprehensive patient care across the full spectrum of ' + specName + '.</p>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-mortarboard me-2 text-primary-custom"></i>Education &amp; Training</h4>' +
+      '<div class="timeline-item"><div class="year">' + doctor.edu + '</div><div class="title">' + doctor.qual + '</div><div class="desc">Advanced specialist training with clinical rotations in India\'s premier medical institutions</div></div>' +
+      '<div class="timeline-item"><div class="year">PG Training</div><div class="title">Residency Program</div><div class="desc">Comprehensive residency training in ' + specName + ' with exposure to complex cases and multidisciplinary care</div></div>' +
+      '<div class="timeline-item"><div class="year">MBBS</div><div class="title">Bachelor of Medicine, Bachelor of Surgery</div><div class="desc">Graduated with honors, top 5% of the class. Gold medalist in clinical medicine</div></div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-briefcase me-2 text-primary-custom"></i>Professional Experience</h4>' +
+      '<div class="timeline-item"><div class="year">' + doctor.exp + '</div><div class="title">Senior Consultant — ' + doctor.hospital + '</div><div class="desc">Leading the ' + specName + ' department, handling complex cases and mentoring junior doctors</div></div>' +
+      '<div class="timeline-item"><div class="year">' + (parseInt(doctor.exp) - 5) + '+ Years</div><div class="title">Associate Consultant — Apollo Hospitals</div><div class="desc">Managed OPD, inpatient care, and emergency cases across multiple specialties</div></div>' +
+      '<div class="timeline-item"><div class="year">' + (parseInt(doctor.exp) - 10) + '+ Years</div><div class="title">Junior Resident — ' + doctor.edu + '</div><div class="desc">Completed residency training with focus on clinical research and patient management</div></div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-grid-3x3-gap me-2 text-primary-custom"></i>Specializations</h4>' +
+      '<div class="d-flex flex-wrap">' +
+        '<span class="spec-tag">' + specName + '</span>' +
+        '<span class="spec-tag">Advanced Diagnostics</span>' +
+        '<span class="spec-tag">Minimally Invasive Surgery</span>' +
+        '<span class="spec-tag">Patient Counseling</span>' +
+        '<span class="spec-tag">Preventive Healthcare</span>' +
+        '<span class="spec-tag">Complex Case Management</span>' +
+        '<span class="spec-tag">Clinical Research</span>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-trophy me-2 text-primary-custom"></i>Awards &amp; Recognition</h4>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--accent-light);color:var(--accent)"><i class="bi bi-trophy-fill"></i></div><div class="award-text"><strong>Best Doctor Award</strong> — Apollo Excellence in Healthcare (2024)</div></div>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--secondary-light);color:var(--secondary)"><i class="bi bi-patch-check-fill"></i></div><div class="award-text"><strong>Gold Medal</strong> — Clinical Excellence in ' + specName + ' (2022)</div></div>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--primary-light);color:var(--primary)"><i class="bi bi-award-fill"></i></div><div class="award-text"><strong>Outstanding Service Award</strong> — Apollo Hospitals (2020)</div></div>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--danger-light);color:var(--danger)"><i class="bi bi-heart-fill"></i></div><div class="award-text"><strong>Patient Choice Award</strong> — Most Recommended Doctor (2019, 2021, 2023)</div></div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-people me-2 text-primary-custom"></i>Professional Memberships</h4>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--primary-light);color:var(--primary)"><i class="bi bi-building"></i></div><div class="award-text"><strong>Indian Medical Association (IMA)</strong> — Life Member</div></div>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--secondary-light);color:var(--secondary)"><i class="bi bi-globe"></i></div><div class="award-text"><strong>International ' + specName + ' Society</strong> — Active Member</div></div>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--accent-light);color:var(--accent)"><i class="bi bi-journal-text"></i></div><div class="award-text"><strong>Association of Physicians of India (API)</strong> — Executive Committee Member</div></div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-journal-richtext me-2 text-primary-custom"></i>Research &amp; Publications</h4>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--primary-light);color:var(--primary)"><i class="bi bi-file-text"></i></div><div class="award-text"><strong>"Advances in ' + specName + ' Treatment"</strong> — Published in Indian Journal of Medical Sciences (2025)</div></div>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--secondary-light);color:var(--secondary)"><i class="bi bi-file-text"></i></div><div class="award-text"><strong>"Patient Outcomes in Minimally Invasive Procedures"</strong> — International Conference on Healthcare (2024)</div></div>' +
+      '<div class="award-item"><div class="award-icon" style="background:var(--accent-light);color:var(--accent)"><i class="bi bi-file-text"></i></div><div class="award-text"><strong>"Comprehensive Care Models in Indian Healthcare"</strong> — Apollo Research Review (2023)</div></div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-heart-pulse me-2 text-primary-custom"></i>Treatments &amp; Procedures</h4>' +
+      '<div class="row g-2">' +
+        '<div class="col-6 col-md-4"><div class="p-2 px-3 rounded-3" style="background:var(--gray-100);font-size:13px;font-weight:500"><i class="bi bi-check2 text-success me-1"></i>Comprehensive Consultation</div></div>' +
+        '<div class="col-6 col-md-4"><div class="p-2 px-3 rounded-3" style="background:var(--gray-100);font-size:13px;font-weight:500"><i class="bi bi-check2 text-success me-1"></i>Diagnostic Evaluation</div></div>' +
+        '<div class="col-6 col-md-4"><div class="p-2 px-3 rounded-3" style="background:var(--gray-100);font-size:13px;font-weight:500"><i class="bi bi-check2 text-success me-1"></i>Treatment Planning</div></div>' +
+        '<div class="col-6 col-md-4"><div class="p-2 px-3 rounded-3" style="background:var(--gray-100);font-size:13px;font-weight:500"><i class="bi bi-check2 text-success me-1"></i>Follow-up Care</div></div>' +
+        '<div class="col-6 col-md-4"><div class="p-2 px-3 rounded-3" style="background:var(--gray-100);font-size:13px;font-weight:500"><i class="bi bi-check2 text-success me-1"></i>Second Opinion</div></div>' +
+        '<div class="col-6 col-md-4"><div class="p-2 px-3 rounded-3" style="background:var(--gray-100);font-size:13px;font-weight:500"><i class="bi bi-check2 text-success me-1"></i>Post-Surgery Rehab</div></div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-star me-2 text-primary-custom"></i>Patient Reviews (' + doctor.reviews + ')</h4>' +
+      '<div class="review-card">' +
+        '<div class="review-header"><img src="https://i.pravatar.cc/100?img=47" alt="Patient" /><div><div class="name">Sarah Johnson</div><div class="date"><span class="stars" style="font-size:12px">' + renderStars(5) + '</span> &middot; 2 weeks ago</div></div></div>' +
+        '<div class="review-text">' + doctor.name + ' is an exceptional doctor. Very thorough in the consultation and explained everything in detail. I felt completely at ease. Highly recommend!</div>' +
+      '</div>' +
+      '<div class="review-card">' +
+        '<div class="review-header"><img src="https://i.pravatar.cc/100?img=68" alt="Patient" /><div><div class="name">Ahmed Al-Rashid</div><div class="date"><span class="stars" style="font-size:12px">' + renderStars(5) + '</span> &middot; 1 month ago</div></div></div>' +
+        '<div class="review-text">One of the best doctors I have ever consulted. The treatment plan was well thought out and the results have been excellent. Thank you for your care.</div>' +
+      '</div>' +
+      '<div class="review-card">' +
+        '<div class="review-header"><img src="https://i.pravatar.cc/100?img=44" alt="Patient" /><div><div class="name">Maria Petrova</div><div class="date"><span class="stars" style="font-size:12px">' + renderStars(4) + '</span> &middot; 2 months ago</div></div></div>' +
+        '<div class="review-text">Very professional and knowledgeable. The clinic was well organized and the staff was friendly. Would definitely visit again for follow-ups.</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="profile-main-card">' +
+      '<h4><i class="bi bi-question-circle me-2 text-primary-custom"></i>Frequently Asked Questions</h4>' +
+      '<div class="faq-item">' +
+        '<button class="faq-q">What conditions does ' + doctor.name + ' treat? <i class="bi bi-chevron-down"></i></button>' +
+        '<div class="faq-a">' + doctor.name + ' specializes in ' + specName + ' and treats a wide range of conditions including complex cases requiring advanced diagnostic and therapeutic interventions. Common conditions include routine consultations, chronic disease management, and specialized procedures.</div>' +
+      '</div>' +
+      '<div class="faq-item">' +
+        '<button class="faq-q">How do I book an appointment? <i class="bi bi-chevron-down"></i></button>' +
+        '<div class="faq-a">You can book an appointment online by clicking the "Book Appointment" button above. Select your preferred date and time slot, provide your details, and confirm your booking. You will receive an instant confirmation via email and SMS.</div>' +
+      '</div>' +
+      '<div class="faq-item">' +
+        '<button class="faq-q">What is the consultation fee? <i class="bi bi-chevron-down"></i></button>' +
+        '<div class="faq-a">The consultation fee is &#8377;' + doctor.fee.toLocaleString() + ' + taxes. This covers the initial consultation, clinical assessment, and treatment recommendations. Follow-up consultations may be charged separately.</div>' +
+      '</div>' +
+      '<div class="faq-item">' +
+        '<button class="faq-q">Does ' + doctor.name + ' offer video consultations? <i class="bi bi-chevron-down"></i></button>' +
+        '<div class="faq-a">Yes, video consultations are available. You can choose the "Video Consultation" option while booking. The doctor will connect with you at the scheduled time via a secure video link sent to your email and phone.</div>' +
+      '</div>' +
+      '<div class="faq-item">' +
+        '<button class="faq-q">What documents should I bring for my appointment? <i class="bi bi-chevron-down"></i></button>' +
+        '<div class="faq-a">Please bring any previous medical records, test reports, prescriptions, and a valid government-issued ID. If you are visiting for a second opinion, please bring all relevant medical history and reports.</div>' +
+      '</div>' +
+    '</div>';
+})();
+</script>
+</body>
+</html>

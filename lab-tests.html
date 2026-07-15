@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Tests — Apollo Health Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+  <style>
+    .cat-card { background: white; border-radius: var(--radius); padding: 24px 16px; text-align: center; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-100); cursor: pointer; height: 100%; }
+    .cat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: var(--primary); }
+    .cat-card .cat-icon { width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 26px; }
+    .cat-card h6 { font-size: 14px; font-weight: 600; }
+    .cat-card p { font-size: 12px; color: var(--gray-400); margin-bottom: 0; }
+    .test-item { background: white; border-radius: var(--radius-sm); padding: 16px 20px; border: 1px solid var(--gray-100); transition: var(--transition); }
+    .test-item:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+    .test-item .test-name { font-weight: 600; font-size: 15px; }
+    .test-item .test-desc { font-size: 12px; color: var(--gray-500); }
+    .test-item .test-price { font-weight: 700; font-size: 16px; color: var(--primary); }
+    .trust-badge { background: white; border-radius: var(--radius); padding: 24px; text-align: center; border: 1px solid var(--gray-100); }
+    .step-num-circle { width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="top-strip">India Healthcare is a patient-awareness and hospital outreach platform supporting treatment planning with leading hospitals in India.</div>
+
+<nav class="portal-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html"><img src="img/India-Healthcare-logo.png" alt="Apollo" /></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Doctors <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="doctors.html">All Doctors</a>
+            <a href="doctors.html?specialty=cardiology">Cardiology</a>
+            <a href="doctors.html?specialty=neurology">Neurology</a>
+            <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+            <a href="doctors.html?specialty=oncology">Oncology</a>
+            <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+            <div class="divider"></div>
+            <a href="specialties.html">All Specialties</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Hospitals <i class="bi bi-chevron-down arrow"></i></a>
+          <div class="dropdown">
+            <a href="hospitals.html">All Hospitals</a>
+            <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+            <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+            <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+            <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+            <a href="hospital-profile.html?id=5">Apollo Noida</a>
+          </div>
+        </li>
+        <li><a href="specialties.html">Specialties</a></li>
+        <li><a href="health-packages.html">Health Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="d-lg-none"><a href="login.html">Login</a></li>
+        <li class="d-lg-none"><a href="register.html">Register</a></li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="portal-hero">
+  <div class="hero-orb"></div>
+  <div class="container hero-content">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="background:transparent;padding:0;margin-bottom:16px">
+        <li class="breadcrumb-item"><a href="index.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-weight:500;font-size:13px">Home</a></li>
+        <li class="breadcrumb-item active" style="color:rgba(255,255,255,0.8);font-size:13px">Lab Tests</li>
+      </ol>
+    </nav>
+    <div class="hero-badge fade-up"><i class="bi bi-droplet"></i> Diagnostics</div>
+    <h1 class="hero-title fade-up">Book <span class="gold">Lab Tests</span></h1>
+    <p class="hero-subtitle fade-up">Accurate diagnostics with free home sample collection</p>
+  </div>
+</section>
+
+<section class="py-5" style="margin-top:-30px">
+  <div class="container">
+    <div class="row justify-content-center mb-5 fade-up">
+      <div class="col-lg-8">
+        <div class="input-group shadow-sm" style="border-radius:60px;overflow:hidden;border:2px solid var(--gray-200)">
+          <span class="input-group-text bg-white border-0 ps-4"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" class="form-control border-0 py-3" placeholder="Search for a test (e.g. Blood Sugar, Thyroid, Lipid Profile)" id="labSearch" style="font-size:15px" />
+          <button class="btn btn-primary-custom rounded-pill m-1 px-4">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-4 fade-up">
+      <span class="section-tag"><i class="bi bi-grid-3x3-gap"></i> Categories</span>
+      <h2 class="section-title">Browse by <em>Category</em></h2>
+    </div>
+    <div class="row g-3 mb-5" id="categoryGrid"></div>
+
+    <div class="text-center mb-4 fade-up">
+      <span class="section-tag"><i class="bi bi-star-fill"></i> Popular</span>
+      <h2 class="section-title">Popular <em>Lab Tests</em></h2>
+    </div>
+    <div class="row g-3 mb-5" id="popularGrid"></div>
+
+    <div class="text-center mb-4 fade-up">
+      <span class="section-tag"><i class="bi bi-truck"></i> Home Collection</span>
+      <h2 class="section-title">Free Home <em>Sample Collection</em></h2>
+      <p class="section-subtitle mx-auto">Skilled phlebotomists visit your home. Reports in 24-48 hours.</p>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-3">
+        <div class="text-center p-4 bg-white rounded-4" style="border:1px solid var(--gray-100);height:100%">
+          <div class="step-num-circle mx-auto">1</div>
+          <h6 class="fw-bold">Book a Test</h6>
+          <p class="small text-muted mb-0">Choose your test and schedule a time slot</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-center p-4 bg-white rounded-4" style="border:1px solid var(--gray-100);height:100%">
+          <div class="step-num-circle mx-auto">2</div>
+          <h6 class="fw-bold">Sample Collection</h6>
+          <p class="small text-muted mb-0">Phlebotomist visits your home at scheduled time</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-center p-4 bg-white rounded-4" style="border:1px solid var(--gray-100);height:100%">
+          <div class="step-num-circle mx-auto">3</div>
+          <h6 class="fw-bold">Lab Processing</h6>
+          <p class="small text-muted mb-0">Samples processed in NABL accredited labs</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-center p-4 bg-white rounded-4" style="border:1px solid var(--gray-100);height:100%">
+          <div class="step-num-circle mx-auto">4</div>
+          <h6 class="fw-bold">Get Reports</h6>
+          <p class="small text-muted mb-0">Digital reports delivered to your email & phone</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="trust-badge fade-up">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px"><i class="bi bi-patch-check-fill"></i></div>
+          <h6 class="fw-bold">NABL Accredited</h6>
+          <p class="small text-muted mb-0">All labs meet stringent quality standards</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="trust-badge fade-up">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--secondary-light);color:var(--secondary);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px"><i class="bi bi-shield-check"></i></div>
+          <h6 class="fw-bold">ISO Certified</h6>
+          <p class="small text-muted mb-0">International quality management systems</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="trust-badge fade-up">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px"><i class="bi bi-trophy"></i></div>
+          <h6 class="fw-bold">25+ Years Trust</h6>
+          <p class="small text-muted mb-0">India's most trusted diagnostic network</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-tag"><i class="bi bi-question-circle"></i> FAQ</span>
+      <h2 class="section-title">Lab Tests <em>FAQs</em></h2>
+      <p class="section-subtitle mx-auto">Common questions about lab tests and home collection</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item fade-up"><button class="faq-q">Do I need a doctor's prescription for lab tests? <i class="bi bi-chevron-down"></i></button><div class="faq-a">Most routine tests can be booked without a prescription. However, certain specialized tests may require a doctor's referral for medical necessity.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">How should I prepare for blood tests? <i class="bi bi-chevron-down"></i></button><div class="faq-a">For most tests, 8-10 hours of fasting is recommended. Stay hydrated with water. Avoid alcohol and heavy meals the night before.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">Is home sample collection safe? <i class="bi bi-chevron-down"></i></button><div class="faq-a">Yes, our phlebotomists follow strict hygiene and safety protocols. They use sterile equipment and practice proper disposal methods.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">When will I receive my reports? <i class="bi bi-chevron-down"></i></button><div class="faq-a">Most reports are delivered within 24-48 hours. You will receive a notification via email and SMS with a secure link to view them.</div></div>
+        <div class="faq-item fade-up"><button class="faq-q">Can I cancel my lab test booking? <i class="bi bi-chevron-down"></i></button><div class="faq-a">Yes, you can cancel at any time. Full refund before sample collection. Partial refund applies after collection.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-gradient-primary">
+  <div class="container text-center text-white py-4">
+    <h2 class="fw-bold mb-2 fs-1">Book Your Lab Test Today</h2>
+    <p class="mb-4 fs-5 opacity-75">Accurate diagnostics from the comfort of your home.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="#" class="btn btn-light btn-lg rounded-pill px-5 fw-bold" onclick="document.getElementById('labSearch').focus();return false"><i class="bi bi-search me-2"></i>Search Tests</a>
+      <a href="https://api.whatsapp.com/send?phone=919990366199&text=Hello%2C%20I%20want%20to%20book%20a%20lab%20test" target="_blank" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold"><i class="bi bi-whatsapp me-2"></i>Enquire Now</a>
+    </div>
+  </div>
+</section>
+
+<footer class="portal-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <img src="img/India-Healthcare-logo.png" style="height:40px;background:white;padding:6px 12px;border-radius:10px" alt="Apollo" />
+        <p class="mt-3 small pe-lg-4">Apollo Hospitals, established in 1983, is one of India's largest and most respected healthcare networks, known for state-of-the-art infrastructure and advanced medical technology.</p>
+        <p class="small mt-3"><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>Sarita Vihar, Delhi Mathura Road, New Delhi - 110076</p>
+        <p class="small"><i class="bi bi-telephone-fill text-primary-custom me-2"></i><a href="tel:+919990366199" style="color:rgba(255,255,255,0.6);text-decoration:none">+91-9990366199</a></p>
+        <p class="small"><i class="bi bi-envelope-fill text-primary-custom me-2"></i><a href="mailto:indiahealthcare2025@gmail.com" style="color:rgba(255,255,255,0.6);text-decoration:none">indiahealthcare2025@gmail.com</a></p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="health-packages.html">Health Packages</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Doctors</h5>
+        <a href="doctors.html?specialty=cardiology">Cardiology</a>
+        <a href="doctors.html?specialty=neurology">Neurology</a>
+        <a href="doctors.html?specialty=orthopedics">Orthopedics</a>
+        <a href="doctors.html?specialty=oncology">Oncology</a>
+        <a href="doctors.html?specialty=pediatrics">Pediatrics</a>
+        <a href="doctors.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Hospitals</h5>
+        <a href="hospital-profile.html?id=1">Apollo Delhi</a>
+        <a href="hospital-profile.html?id=2">Apollo Mumbai</a>
+        <a href="hospital-profile.html?id=3">Apollo Bangalore</a>
+        <a href="hospital-profile.html?id=4">Apollo Hyderabad</a>
+        <a href="hospital-profile.html?id=5">Apollo Noida</a>
+        <a href="hospitals.html">View All</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Support</h5>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">Copyrights &copy; 2026 Apollo Health Portal. All Rights Reserved. | Powered by India Healthcare LLP</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-nav">
+  <a href="index.html"><i class="bi bi-house-door"></i>Home</a>
+  <a href="doctors.html"><i class="bi bi-search"></i>Search</a>
+  <a href="booking.html" class="nav-book-btn"><i class="bi bi-calendar-check"></i>Book</a>
+  <a href="login.html"><i class="bi bi-person"></i>Login</a>
+  <a href="tel:+919990366199"><i class="bi bi-telephone"></i>Call</a>
+</div>
+
+<button id="backToTop" class="btn btn-primary-custom rounded-circle position-fixed" style="bottom:80px;right:20px;width:44px;height:44px;padding:0;display:none;z-index:999" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function() {
+  var categories = [
+    { name: 'Blood Test', icon: 'bi-droplet-half', bg: '#FEE2E2', color: '#EF4444', desc: 'CBC, sugar, lipids' },
+    { name: 'Thyroid', icon: 'bi-shield-plus', bg: '#DBEAFE', color: '#3B82F6', desc: 'T3, T4, TSH' },
+    { name: 'Diabetes', icon: 'bi-activity', bg: '#FEF3C7', color: '#F59E0B', desc: 'Sugar, HbA1c' },
+    { name: 'Cardiac', icon: 'bi-heart-pulse', bg: '#EDE9FE', color: '#8B5CF6', desc: 'Lipid, ECG' },
+    { name: 'Vitamin', icon: 'bi-capsule', bg: '#DCFCE7', color: '#16A34A', desc: 'B12, D, minerals' },
+    { name: 'Liver', icon: 'bi-lungs', bg: '#CCFBF1', color: '#14B8A6', desc: 'LFT, enzymes' },
+    { name: 'Kidney', icon: 'bi-shield-fill', bg: '#FCE7F3', color: '#EC4899', desc: 'KFT, creatinine' },
+    { name: 'Hormones', icon: 'bi-gender-ambiguous', bg: '#E0E7FF', color: '#6366F1', desc: 'Thyroid, cortisol' }
+  ];
+
+  var popularTests = [
+    { name: 'Complete Blood Count (CBC)', desc: 'Measures red/white blood cells, platelets & hemoglobin', price: '&#8377;299' },
+    { name: 'Blood Sugar (Fasting)', desc: 'Measures glucose level after overnight fasting', price: '&#8377;149' },
+    { name: 'Lipid Profile', desc: 'Cholesterol, HDL, LDL, triglycerides assessment', price: '&#8377;599' },
+    { name: 'Thyroid Profile (T3, T4, TSH)', desc: 'Complete thyroid function evaluation', price: '&#8377;499' },
+    { name: 'HbA1c', desc: 'Average blood sugar level over 2-3 months', price: '&#8377;399' },
+    { name: 'Vitamin D & B12', desc: 'Essential vitamin deficiency screening', price: '&#8377;899' },
+    { name: 'Liver Function Test (LFT)', desc: 'Evaluates liver health and enzyme levels', price: '&#8377;449' },
+    { name: 'Kidney Function Test (KFT)', desc: 'Creatinine, BUN & electrolyte assessment', price: '&#8377;449' }
+  ];
+
+  var catGrid = document.getElementById('categoryGrid');
+  if (catGrid) {
+    categories.forEach(function(c) {
+      var col = document.createElement('div');
+      col.className = 'col-4 col-md-3 col-lg';
+      col.innerHTML = '<div class="cat-card"><div class="cat-icon" style="background:' + c.bg + ';color:' + c.color + '"><i class="bi ' + c.icon + '"></i></div><h6>' + c.name + '</h6><p>' + c.desc + '</p></div>';
+      catGrid.appendChild(col);
+    });
+  }
+
+  var popGrid = document.getElementById('popularGrid');
+  if (popGrid) {
+    popularTests.forEach(function(t) {
+      var col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-3';
+      col.innerHTML = '<div class="test-item"><div class="d-flex justify-content-between align-items-start"><div><div class="test-name">' + t.name + '</div><div class="test-desc">' + t.desc + '</div></div><div class="test-price ms-3">' + t.price + '</div></div><div class="mt-2"><button class="btn btn-sm btn-primary-custom bookLabBtn" data-test="' + t.name + '"><i class="bi bi-cart-plus"></i> Book Now</button></div></div>';
+      popGrid.appendChild(col);
+    });
+
+    document.querySelectorAll('.bookLabBtn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        alert('"' + this.dataset.test + '" added to cart! Our team will contact you for scheduling. Ref: LAB' + Date.now().toString().slice(-8));
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
